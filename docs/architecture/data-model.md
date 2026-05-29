@@ -2,6 +2,8 @@
 
 The project should rely on Godot `Resource` files for tunable game data where useful.
 
+The architecture should stay expandable. New rooms, enemies, weapons, armor types, abilities, magic schools, items, territories, and factions should be addable through data and focused scenes/scripts rather than by rewriting core systems.
+
 ## Likely Resource Types
 
 `TerritoryData`
@@ -68,6 +70,28 @@ The project should rely on Godot `Resource` files for tunable game data where us
 - rarity later;
 - equipment slot later.
 
+`EquipmentData`
+
+- id;
+- name;
+- equipment type;
+- weapon, armor, or accessory category;
+- stat modifiers;
+- ability hooks;
+- upgrade hooks;
+- crafting and dismantling hooks later.
+
+`LootData`
+
+- id;
+- name;
+- loot type;
+- stack size;
+- material value;
+- sell value later;
+- dismantle result later;
+- crafting tags later.
+
 ## Runtime State Versus Static Data
 
 Static data describes what a thing is.
@@ -80,3 +104,5 @@ Examples:
 - `CampaignState` says whether that territory is occupied, available, liberated, or threatened in the current save.
 - `AbilityData` says what an ability does.
 - player runtime state says whether that ability is equipped and on cooldown.
+
+Loot collected in an expedition should become runtime expedition state first. After a successful mission result, confirmed loot moves into base storage.

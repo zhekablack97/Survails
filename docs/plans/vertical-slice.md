@@ -4,12 +4,20 @@ The first playable milestone should prove the core feel, not the full game.
 
 ## Target Slice
 
-- base menu;
+- main menu with new game and continue;
+- save/load foundation for the first campaign state;
+- first base screen styled like a Darkest Dungeon-style action screen;
+- action to talk to the clan leader;
+- action to choose where to go;
 - small node-based world map;
 - one available territory;
 - one simple expedition setup screen;
-- short three-room liberation mission;
+- generated first location with connected room chunks;
+- short liberation mission;
 - 3D isometric combat room;
+- enemies;
+- chests;
+- basic collectible loot;
 - player movement;
 - simple player placeholder model;
 - one dummy enemy type;
@@ -19,6 +27,8 @@ The first playable milestone should prove the core feel, not the full game.
 - mission success/failure result;
 - day counter;
 - basic soul recovery result on death.
+- territory becomes liberated on the global map after clearing;
+- after the first liberation, a second base action appears: go home.
 
 If this slice feels good, the project has a strong foundation.
 
@@ -38,3 +48,25 @@ The project should not start by building:
 - complex clan power formulas.
 
 Those can come later. The beginning should focus on feel: movement, camera, one enemy, one sword attack, one magical sword wave, and a tiny campaign loop.
+
+## First User Flow
+
+```text
+Main Menu
+-> New Game or Continue
+-> Base Screen
+   -> talk to clan leader
+   -> choose where to go
+-> Territory Selection
+-> First Generated Location
+   -> enemies
+   -> chests
+   -> basic loot
+-> Clear Location
+-> Mission Result
+   -> territory appears liberated on global map
+   -> new base action appears: go home
+-> Base Screen
+```
+
+The first loot does not need to be equippable. It only needs to be collectible, shown in results, and brought back to base storage.

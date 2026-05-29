@@ -32,8 +32,14 @@ Initial combat should use simple, understandable pieces:
 - `Area3D` for hitboxes and damage zones;
 - `CollisionShape3D` for body collision and attacks;
 - health components for player and enemies;
+- damage values and damage events;
+- hurtbox/hitbox separation;
+- enemy death events;
+- player death events;
 - damage events instead of hardcoded direct calls where practical;
-- simple knockback later.
+- knockback as a core combat feature, even if the first implementation is simple.
+
+The first combat implementation should include health, damage, hitbox/hurtbox logic, knockback, enemy death, player death, and reporting combat results back to the expedition layer.
 
 ## First Enemy AI
 

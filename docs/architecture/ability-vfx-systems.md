@@ -17,6 +17,15 @@ Instead, combat should be built around an ability system:
 - the ability spawns projectiles, hitboxes, VFX, sounds, and gameplay effects;
 - each ability can be tuned or replaced independently.
 
+Basic melee combat should feel closer to Cat Quest or Cult of the Lamb: responsive, readable, and not animation-heavy.
+
+Current input direction:
+
+- basic attack can use mouse click or another primary attack input;
+- abilities are triggered by keyboard keys;
+- exact ability set is intentionally open because the spells have not been designed yet;
+- the architecture must support adding many future weapon, armor, magic, and ability types.
+
 This should make it easy to add variations later, such as:
 
 - fireball;
@@ -52,3 +61,5 @@ A sword wave can have:
 - sound.
 
 The hit area decides damage. The visual effect makes it feel powerful. Keeping those separate prevents visual iteration from breaking combat rules.
+
+VFX details are not locked yet. The stable decision is that gameplay logic and visual presentation stay separate so effects can be improved without changing damage rules.

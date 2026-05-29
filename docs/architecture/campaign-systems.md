@@ -25,6 +25,13 @@ BaseMenu
 -> StartExpedition
 ```
 
+The first base screen should feel closer to a Darkest Dungeon-style management screen than a plain debug menu. It can use illustrated panels or buttons for actions such as:
+
+- talk to the clan leader;
+- choose where to go;
+- review current resources;
+- return home after the first liberated territory unlocks that action.
+
 ## Continent Map
 
 The campaign map uses territory nodes.
@@ -111,6 +118,7 @@ If a mission succeeds:
 - neighboring territory nodes can unlock;
 - the hero keeps confirmed rewards;
 - story flags can advance.
+- new base actions can appear, such as "go home" after the first successful liberation.
 
 If the hero dies:
 
@@ -119,3 +127,17 @@ If the hero dies:
 - temporary loot may be lost;
 - recovery consumes campaign days;
 - enemy pressure can increase.
+
+## Loot And Base Economy
+
+Loot collected during expeditions can be brought back to base after a successful mission.
+
+At the base, loot can later support:
+
+- dismantling into materials;
+- crafting;
+- upgrading;
+- equipment creation;
+- trade with other kingdoms after political or diplomatic progress unlocks it.
+
+Wearable loot and deep itemization are planned for later. The early version only needs basic collectible loot that can return to base and be represented in campaign storage.
