@@ -21,6 +21,11 @@ For Godot scene structure, transitions, root scenes, or project flow:
 - `docs/architecture/overview.md`
 - `docs/architecture/scene-flow.md`
 
+For UI, localization, Russian text, window size, display scaling, or resolution behavior:
+
+- `docs/architecture/ui-localization-display.md`
+- `docs/architecture/scene-flow.md`
+
 For base menu, world map, territories, resources, days, death consequences, or campaign state:
 
 - `docs/architecture/campaign-systems.md`

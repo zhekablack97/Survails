@@ -35,7 +35,7 @@ theme_override_constants/separation = 20
 [node name="SlideLabel" type="Label" parent="SlidePanel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Story slide"
+text = "UI_STORY_PLACEHOLDER"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -43,4 +43,4 @@ autowrap_mode = 3
 [node name="NextButton" type="Button" parent="SlidePanel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Next"
+text = "UI_NEXT"

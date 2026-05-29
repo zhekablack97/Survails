@@ -1,0 +1,105 @@
+$ErrorActionPreference = "Stop"
+
+$requiredFiles = @(
+    "game/localization/translations.csv",
+    "game/scripts/core/localization_settings.gd",
+    "game/scripts/core/display_settings.gd",
+    "game/project.godot",
+    "docs/architecture/ui-localization-display.md",
+    "docs/project-context.md"
+)
+
+foreach ($file in $requiredFiles) {
+    if (-not (Test-Path $file)) {
+        throw "Missing required localization/display file: $file"
+    }
+}
+
+$project = Get-Content "game/project.godot" -Raw
+$projectChecks = @(
+    "[autoload]",
+    'LocalizationSettings="*res://scripts/core/localization_settings.gd"',
+    'DisplaySettings="*res://scripts/core/display_settings.gd"',
+    'locale/translations=PackedStringArray("res://localization/translations.csv")',
+    'locale/test="ru"',
+    "window/size/viewport_width=1920",
+    "window/size/viewport_height=1080",
+    'window/stretch/mode="canvas_items"',
+    'window/stretch/aspect="expand"'
+)
+
+foreach ($needle in $projectChecks) {
+    if ($project -notmatch [regex]::Escape($needle)) {
+        throw "project.godot does not contain expected localization/display setting: $needle"
+    }
+}
+
+$translations = Get-Content "game/localization/translations.csv" -Raw
+$translationChecks = @(
+    "keys,en,ru",
+    "UI_NEW_GAME,New Game,Новая игра",
+    "UI_EXIT,Exit,Выход",
+    "UI_GO_EXPEDITION,Go on expedition,Пойти в поход",
+    "UI_FINISH_EXPEDITION,Finish expedition,Закончить поход"
+)
+
+foreach ($needle in $translationChecks) {
+    if ($translations -notmatch [regex]::Escape($needle)) {
+        throw "translations.csv does not contain expected translation: $needle"
+    }
+}
+
+$localizationScript = Get-Content "game/scripts/core/localization_settings.gd" -Raw
+if ($localizationScript -notmatch 'TranslationServer.set_locale\("ru"\)') {
+    throw "localization_settings.gd must force Russian locale for now."
+}
+
+$displayScript = Get-Content "game/scripts/core/display_settings.gd" -Raw
+$displayChecks = @(
+    "MAX_WINDOW_SIZE",
+    "BASE_WINDOW_SIZE",
+    "DisplayServer.screen_get_size",
+    "DisplayServer.window_set_size",
+    "DisplayServer.window_set_position"
+)
+
+foreach ($needle in $displayChecks) {
+    if ($displayScript -notmatch [regex]::Escape($needle)) {
+        throw "display_settings.gd does not contain expected content: $needle"
+    }
+}
+
+$sceneFiles = @(
+    "game/scenes/menu/MainMenu.tscn",
+    "game/scenes/story/StorySlides.tscn",
+    "game/scenes/base/BaseScene.tscn",
+    "game/scenes/expedition/TestExpedition.tscn"
+)
+
+$forbiddenText = @(
+    'text = "New Game"',
+    'text = "Exit"',
+    'text = "Next"',
+    'text = "Start"',
+    'text = "Clan House"',
+    'text = "Go on expedition"',
+    'text = "Choose destination"',
+    'text = "First field"',
+    'text = "Finish expedition"'
+)
+
+foreach ($scene in $sceneFiles) {
+    $content = Get-Content $scene -Raw
+    foreach ($needle in $forbiddenText) {
+        if ($content -match [regex]::Escape($needle)) {
+            throw "$scene still contains hardcoded UI text: $needle"
+        }
+    }
+}
+
+$docs = Get-Content "docs/project-context.md" -Raw
+if ($docs -notmatch "UI, localization, Russian text, window size, display scaling") {
+    throw "project-context.md does not route UI/localization/display tasks."
+}
+
+Write-Host "Localization and display verification passed."

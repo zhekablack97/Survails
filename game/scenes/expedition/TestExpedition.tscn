@@ -51,4 +51,4 @@ offset_left = 24.0
 offset_top = 24.0
 offset_right = 180.0
 offset_bottom = 56.0
-text = "Finish expedition"
+text = "UI_FINISH_EXPEDITION"
