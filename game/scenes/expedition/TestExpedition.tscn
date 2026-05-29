@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/expedition/test_expedition.gd" id="1_test_expedition"]
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="2_player_controller"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(16, 0.2, 16)
@@ -9,6 +10,9 @@ size = Vector3(16, 0.2, 16)
 size = Vector3(16, 0.2, 16)
 
 [sub_resource type="BoxMesh" id="BoxMesh_player"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
 size = Vector3(1, 1, 1)
 
 [sub_resource type="Environment" id="Environment_default"]
@@ -37,9 +41,15 @@ mesh = SubResource("BoxMesh_floor")
 [node name="FloorCollision" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("BoxShape3D_floor")
 
-[node name="PlayerCube" type="MeshInstance3D" parent="."]
+[node name="PlayerCube" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+script = ExtResource("2_player_controller")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube"]
 mesh = SubResource("BoxMesh_player")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="PlayerCube"]
+shape = SubResource("BoxShape3D_player")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

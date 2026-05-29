@@ -24,6 +24,23 @@ Mouse actions:
 
 This control scheme supports active survival combat and makes magic, projectiles, sword waves, and area attacks easier to aim.
 
+## Player Controller Implementation
+
+The first playable field uses `game/scripts/player/player_controller.gd`.
+
+Current implementation:
+
+- attached to `PlayerCube` in `game/scenes/expedition/TestExpedition.tscn`;
+- `PlayerCube` is a `CharacterBody3D`;
+- visual placeholder is a cube mesh child;
+- collision placeholder is a box collision child;
+- movement uses Godot input actions `move_forward`, `move_back`, `move_left`, and `move_right`;
+- movement is currently on the ground plane using world `X/Z` axes;
+- aiming uses the active `Camera3D` to raycast from the mouse cursor into the 3D world;
+- when the ray hits the floor, the player rotates toward the hit point with `look_at`.
+
+This is intentionally a simple prototype controller. Later versions can add camera-relative movement, acceleration, dodge, animation states, attack locks, or separate aim smoothing.
+
 ## Combat Building Blocks
 
 Initial combat should use simple, understandable pieces:

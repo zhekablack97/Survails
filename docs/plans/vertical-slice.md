@@ -20,6 +20,8 @@ The first playable milestone should prove the core feel, not the full game.
 - basic collectible loot;
 - player movement;
 - simple player placeholder model;
+- first field player is a movable `CharacterBody3D` cube controlled by `WASD`;
+- first field player rotates toward the mouse using ground raycast aiming;
 - one dummy enemy type;
 - one basic sword attack;
 - one sword wave magic effect;
