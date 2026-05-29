@@ -40,7 +40,7 @@ $camera = Get-Content "game/scripts/player/follow_camera.gd" -Raw
 $cameraChecks = @(
     "extends Camera3D",
     "target_path",
-    "follow_offset",
+    "follow_offset := Vector3(0.0, 12.0, 12.0)",
     "look_at",
     "lerp"
 )

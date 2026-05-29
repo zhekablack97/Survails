@@ -49,7 +49,9 @@ Current implementation:
 
 - attached to `Camera3D` in `game/scenes/expedition/TestExpedition.tscn`;
 - follows `PlayerCube` using an exported `target_path`;
-- keeps a fixed isometric `follow_offset`;
+- keeps a fixed Alien Shooter-like top-down angled `follow_offset`;
+- uses no sideways X offset, so `W` moves visually upward instead of diagonally sideways;
+- uses `follow_offset = Vector3(0.0, 12.0, 12.0)`;
 - interpolates toward the desired position using `lerp`;
 - looks at the player every frame with `look_at`.
 
