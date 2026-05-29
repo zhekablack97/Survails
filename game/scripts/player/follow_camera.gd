@@ -1,7 +1,7 @@
 extends Camera3D
 
 @export var target_path: NodePath
-@export var follow_offset := Vector3(0.0, 12.0, 12.0)
+@export var follow_offset := Vector3(-8.0, 12.0, 8.0)
 @export var follow_speed := 8.0
 
 var _target: Node3D

@@ -39,7 +39,7 @@ mesh = SubResource("BoxMesh_player")
 shape = SubResource("BoxShape3D_player")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 12, 12)
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, -8, 12, 8)
 script = ExtResource("4_follow_camera")
 target_path = NodePath("../PlayerCube")
 
