@@ -76,9 +76,3 @@ Current shortcut:
 - `Ctrl + 1`: immediately switches to `res://scenes/expedition/TestExpedition.tscn`.
 
 This is meant for fast testing while building field movement, generated rooms, combat, and VFX. Production navigation should still go through the normal menu, base, map, and expedition flow.
-
-## Menu Input Safety
-
-2D menu scenes use large `ColorRect` nodes as backgrounds. These background controls must set `mouse_filter = 2` (`MOUSE_FILTER_IGNORE`) so they do not intercept clicks intended for buttons.
-
-Global development shortcuts must use `_unhandled_input`, not `_input`, so normal GUI controls receive clicks first. This avoids dev-only navigation helpers breaking menu buttons.
