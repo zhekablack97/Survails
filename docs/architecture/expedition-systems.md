@@ -72,6 +72,23 @@ Final rooms are not required to contain a major boss. A final room can contain:
 
 Specific room types and templates will be designed later. The current architecture only needs to support generated rooms, exits, enemies, chests, and a clear condition.
 
+## First Generated Level Implementation
+
+The first generated combat level is implemented in `game/scripts/rooms/test_level_generator.gd` and attached to `LevelRoot` in `game/scenes/expedition/TestExpedition.tscn`.
+
+Current prototype behavior:
+
+- generates a small linear chain of rooms;
+- each room is larger than the visible camera area;
+- rooms are connected by corridors;
+- room side walls leave openings where corridors connect;
+- floors are generated as `StaticBody3D` boxes with collision;
+- walls/borders are generated as `StaticBody3D` boxes with collision;
+- borders keep the player inside the generated level;
+- the first implementation is intentionally simple and deterministic enough to debug easily.
+
+This generator is a prototype scaffold, not the final procedural dungeon system. Later versions can replace rectangular rooms with chunk templates, biome dressing, doors, room objectives, spawn points, chests, and enemy wave definitions.
+
 ## Expedition State
 
 `ExpeditionRoot` should own the temporary state of the current run:

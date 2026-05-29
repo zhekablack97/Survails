@@ -41,7 +41,7 @@ $sceneChecks = @{
     )
     "game/scenes/expedition/TestExpedition.tscn" = @(
         "res://scripts/expedition/test_expedition.gd",
-        "Floor",
+        "LevelRoot",
         "PlayerCube",
         "FinishButton"
     )

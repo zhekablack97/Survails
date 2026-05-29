@@ -41,6 +41,20 @@ Current implementation:
 
 This is intentionally a simple prototype controller. Later versions can add camera-relative movement, acceleration, dodge, animation states, attack locks, or separate aim smoothing.
 
+## Follow Camera Implementation
+
+The first combat camera uses `game/scripts/player/follow_camera.gd`.
+
+Current implementation:
+
+- attached to `Camera3D` in `game/scenes/expedition/TestExpedition.tscn`;
+- follows `PlayerCube` using an exported `target_path`;
+- keeps a fixed isometric `follow_offset`;
+- interpolates toward the desired position using `lerp`;
+- looks at the player every frame with `look_at`.
+
+The generated rooms are intentionally larger than the camera view, so camera follow is required for level traversal.
+
 ## Combat Building Blocks
 
 Initial combat should use simple, understandable pieces:
