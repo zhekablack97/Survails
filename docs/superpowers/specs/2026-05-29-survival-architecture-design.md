@@ -341,6 +341,30 @@ When the player performs a sword swing, a magical wave spawns in front of the ch
 
 This kind of ability lets a simple Blender animation feel much stronger in-game.
 
+## Control Scheme
+
+The initial control scheme is `WASD + mouse aim`.
+
+Movement:
+
+- `W`, `A`, `S`, `D` move the character on the ground plane;
+- movement is independent from aim direction;
+- the player should be able to move away while still aiming at enemies.
+
+Aim:
+
+- the mouse cursor defines the character's facing direction;
+- the character should always rotate toward the mouse position projected onto the ground;
+- combat abilities use this shared aim direction.
+
+Mouse actions:
+
+- mouse click will be used for attack, casting, or contextual action;
+- the exact binding is intentionally deferred;
+- architecture should treat mouse click as input intent, not as hardcoded sword-only behavior.
+
+This control scheme supports active survival combat and makes magic, projectiles, sword waves, and area attacks easier to aim.
+
 ## Architecture Principle
 
 The player character should not contain hardcoded logic for every spell or attack.
@@ -435,6 +459,8 @@ Recommended Godot direction:
 - 3D project;
 - `CharacterBody3D` for the player;
 - `Camera3D` with fixed isometric angle;
+- `WASD + mouse aim` control;
+- ground-plane mouse projection for facing and targeting;
 - `Area3D` for hitboxes and damage zones;
 - `Resource` files for ability definitions when useful;
 - `Resource` files for territory, room, faction, and item definitions;
@@ -447,7 +473,7 @@ Recommended Godot direction:
 
 These are intentionally not locked yet:
 
-- exact control scheme: likely `WASD + mouse aim`, but still to confirm;
+- exact mouse click binding: attack, cast, interact, or context-sensitive action;
 - enemy AI architecture;
 - progression system details;
 - inventory, equipment, and loot depth;
