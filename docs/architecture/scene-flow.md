@@ -66,3 +66,13 @@ Boot.tscn
 - returns the player to `BaseMenu.tscn`.
 
 This scene split keeps base, campaign map, expedition flow, and combat room logic isolated enough to replace or expand each part later.
+
+## Dev Shortcuts
+
+Development-only navigation helpers live in `game/scripts/core/dev_shortcuts.gd`.
+
+Current shortcut:
+
+- `Ctrl + 1`: immediately switches to `res://scenes/expedition/TestExpedition.tscn`.
+
+This is meant for fast testing while building field movement, generated rooms, combat, and VFX. Production navigation should still go through the normal menu, base, map, and expedition flow.
