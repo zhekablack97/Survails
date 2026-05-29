@@ -1,0 +1,61 @@
+# Combat Systems
+
+## Control Scheme
+
+The initial control scheme is `WASD + mouse aim`.
+
+Movement:
+
+- `W`, `A`, `S`, `D` move the character on the ground plane;
+- movement is independent from aim direction;
+- the player should be able to move away while still aiming at enemies.
+
+Aim:
+
+- the mouse cursor defines the character's facing direction;
+- the character should always rotate toward the mouse position projected onto the ground;
+- combat abilities use this shared aim direction.
+
+Mouse actions:
+
+- mouse click will be used for attack, casting, or contextual action;
+- the exact binding is intentionally deferred;
+- architecture should treat mouse click as input intent, not as hardcoded sword-only behavior.
+
+This control scheme supports active survival combat and makes magic, projectiles, sword waves, and area attacks easier to aim.
+
+## Combat Building Blocks
+
+Initial combat should use simple, understandable pieces:
+
+- `CharacterBody3D` for the player;
+- `Area3D` for hitboxes and damage zones;
+- `CollisionShape3D` for body collision and attacks;
+- health components for player and enemies;
+- damage events instead of hardcoded direct calls where practical;
+- simple knockback later.
+
+## First Enemy AI
+
+The first enemy type should be deliberately simple:
+
+- detect player;
+- move toward player;
+- attack when close;
+- take damage;
+- die and report defeat.
+
+More enemy types and elites should come after the player, ability, and room loop feel good.
+
+## Death In Combat
+
+Combat death should report to the expedition layer. The combat room should not directly apply campaign recovery or change territory state.
+
+Expected flow:
+
+```text
+Player dies in CombatRoom
+-> CombatRoom reports failure to ExpeditionRoot
+-> ExpeditionRoot creates failed MissionResult
+-> Campaign systems apply soul recovery and day advancement
+```
