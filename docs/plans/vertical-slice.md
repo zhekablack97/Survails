@@ -12,7 +12,7 @@ The first playable milestone should prove the core feel, not the full game.
 - small node-based world map;
 - one available territory;
 - one simple expedition setup screen;
-- generated first location with connected room chunks;
+- generated first location as one large arena with borders and noise-placed tree obstacles;
 - short liberation mission;
 - 3D isometric combat room;
 - enemies;

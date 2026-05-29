@@ -17,14 +17,20 @@ foreach ($file in $requiredFiles) {
 $generator = Get-Content "game/scripts/rooms/test_level_generator.gd" -Raw
 $generatorChecks = @(
     "extends Node3D",
-    "room_count",
-    "room_size",
-    "corridor_width",
-    "wall_height",
+    "FastNoiseLite",
+    "level_size",
+    "tree_spacing",
+    "tree_noise_threshold",
+    "spawn_safe_radius",
+    "border_height",
     "_generate_level",
-    "_add_room",
-    "_add_corridor",
-    "_add_wall",
+    "_add_arena_floor",
+    "_add_borders",
+    "_add_noise_trees",
+    "_add_tree",
+    "ArenaFloor",
+    "Border",
+    "Tree",
     "StaticBody3D",
     "BoxMesh",
     "BoxShape3D"
@@ -34,6 +40,13 @@ foreach ($needle in $generatorChecks) {
     if ($generator -notmatch [regex]::Escape($needle)) {
         throw "test_level_generator.gd does not contain expected content: $needle"
     }
+}
+
+if ($generator -match "_add_room") {
+    throw "test_level_generator.gd must not use room generation for the arena prototype."
+}
+if ($generator -match "_add_corridor") {
+    throw "test_level_generator.gd must not use corridor generation for the arena prototype."
 }
 
 $camera = Get-Content "game/scripts/player/follow_camera.gd" -Raw
@@ -76,8 +89,8 @@ foreach ($needle in $sceneChecks) {
 }
 
 $expeditionDocs = Get-Content "docs/architecture/expedition-systems.md" -Raw
-if ($expeditionDocs -notmatch "First Generated Level Implementation") {
-    throw "Expedition documentation does not describe the first generated level implementation."
+if ($expeditionDocs -notmatch "First Arena Noise Level Implementation") {
+    throw "Expedition documentation does not describe the first arena noise level implementation."
 }
 
 $combatDocs = Get-Content "docs/architecture/combat-systems.md" -Raw
