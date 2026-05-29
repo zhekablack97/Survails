@@ -1,0 +1,100 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/base/base_scene.gd" id="1_base_scene"]
+
+[node name="BaseScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_base_scene")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.16, 0.12, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 520.0
+offset_bottom = 68.0
+text = "Clan Foothold"
+
+[node name="HouseButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 330.0
+offset_top = 190.0
+offset_right = 570.0
+offset_bottom = 350.0
+text = "Clan House"
+
+[node name="HouseMenu" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -100.0
+offset_right = 170.0
+offset_bottom = 100.0
+
+[node name="HouseMenuContent" type="VBoxContainer" parent="HouseMenu"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HouseMenuTitle" type="Label" parent="HouseMenu/HouseMenuContent"]
+layout_mode = 2
+text = "Clan House"
+horizontal_alignment = 1
+
+[node name="GoExpeditionButton" type="Button" parent="HouseMenu/HouseMenuContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Go on expedition"
+
+[node name="CloseHouseMenuButton" type="Button" parent="HouseMenu/HouseMenuContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="ExpeditionSelect" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 120.0
+
+[node name="ExpeditionContent" type="VBoxContainer" parent="ExpeditionSelect"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ExpeditionTitle" type="Label" parent="ExpeditionSelect/ExpeditionContent"]
+layout_mode = 2
+text = "Choose destination"
+horizontal_alignment = 1
+
+[node name="FirstTerritoryButton" type="Button" parent="ExpeditionSelect/ExpeditionContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "First field"
+
+[node name="CloseExpeditionSelectButton" type="Button" parent="ExpeditionSelect/ExpeditionContent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
