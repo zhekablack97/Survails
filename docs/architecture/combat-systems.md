@@ -51,9 +51,10 @@ Current implementation:
 - follows `PlayerCube` using an exported `target_path`;
 - uses an Alien Shooter-like top-down angled `follow_offset`;
 - keeps `follow_offset = Vector3(0.0, 12.0, 12.0)`;
+- keeps a fixed `rotation_degrees = Vector3(-45.0, 0.0, 0.0)`;
 - avoids sideways X offset so `W` reads as upward movement on screen instead of diagonal side movement;
-- interpolates toward the desired position using `lerp`;
-- looks at the player every frame with `look_at`.
+- follows the player position instantly during the prototype;
+- does not call `look_at` every frame, because that caused a subtle camera rotation/bounce while the player moved.
 
 The generated rooms are intentionally larger than the camera view, so camera follow is required for level traversal.
 

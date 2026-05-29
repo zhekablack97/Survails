@@ -41,14 +41,22 @@ $cameraChecks = @(
     "extends Camera3D",
     "target_path",
     "follow_offset := Vector3(0.0, 12.0, 12.0)",
-    "look_at",
-    "lerp"
+    "fixed_rotation_degrees := Vector3(-45.0, 0.0, 0.0)",
+    "rotation_degrees = fixed_rotation_degrees",
+    "global_position = _target.global_position + follow_offset"
 )
 
 foreach ($needle in $cameraChecks) {
     if ($camera -notmatch [regex]::Escape($needle)) {
         throw "follow_camera.gd does not contain expected content: $needle"
     }
+}
+
+if ($camera -match "look_at") {
+    throw "follow_camera.gd must not call look_at during follow; camera rotation should stay fixed."
+}
+if ($camera -match "lerp") {
+    throw "follow_camera.gd must not use lerp yet; instant follow avoids camera bounce during prototype movement."
 }
 
 $scene = Get-Content "game/scenes/expedition/TestExpedition.tscn" -Raw
