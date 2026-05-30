@@ -66,3 +66,17 @@ Boot.tscn
 - returns the player to `BaseMenu.tscn`.
 
 This scene split keeps base, campaign map, expedition flow, and combat room logic isolated enough to replace or expand each part later.
+
+## Dev Level Button
+
+Temporary dev navigation uses a visible UI button instead of a global keyboard shortcut.
+
+Current implementation:
+
+- reusable scene: `game/scenes/dev/DevLevelButton.tscn`;
+- script: `game/scripts/dev/dev_level_button.gd`;
+- text: `Тестовый уровень`;
+- location: bottom-right corner of 2D flow screens;
+- target: `res://scenes/expedition/TestExpedition.tscn`.
+
+The button is intentionally temporary and should be removed or hidden once proper dev tools or normal campaign navigation exist.

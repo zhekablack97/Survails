@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/base/base_scene.gd" id="1_base_scene"]
+[ext_resource type="PackedScene" path="res://scenes/dev/DevLevelButton.tscn" id="2_dev_level_button"]
 
 [node name="BaseScene" type="Control"]
 layout_mode = 3
@@ -98,3 +99,5 @@ text = "UI_FIRST_FIELD"
 unique_name_in_owner = true
 layout_mode = 2
 text = "UI_BACK"
+
+[node name="DevLevelButton" parent="." instance=ExtResource("2_dev_level_button")]
