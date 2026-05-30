@@ -2,6 +2,7 @@ extends Node3D
 class_name EnemySpawner
 
 signal all_waves_defeated
+signal enemy_spawned(enemy: EnemyController)
 
 const EnemyScene := preload("res://scripts/enemy/enemy_controller.gd")
 
@@ -52,6 +53,7 @@ func _spawn_next_wave() -> void:
 		enemy.setup(_player, definition["mode"], _projectile_parent)
 		add_child(enemy)
 		enemy.global_position = definition["position"]
+		enemy_spawned.emit(enemy)
 	_current_wave += 1
 
 func _alive_enemies() -> Array:

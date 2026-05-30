@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name EnemyController
 
+signal money_dropped(position: Vector3, amount: int)
+
 enum AttackMode { MELEE, RANGED }
 
 const HealthScene := preload("res://scripts/combat/health.gd")
@@ -18,6 +20,7 @@ const EnemyProjectileScene := preload("res://scripts/combat/enemy_projectile.gd"
 @export var obstacle_probe_distance := 2.2
 @export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var collision_safe_margin := 0.001
+@export var money_reward := 5
 
 var player: Node3D
 var projectile_parent: Node

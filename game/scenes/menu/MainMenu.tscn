@@ -35,6 +35,16 @@ layout_mode = 2
 text = "UI_GAME_TITLE"
 horizontal_alignment = 1
 
+[node name="ContinueButton" type="Button" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Продолжить"
+
+[node name="LoadProfileButton" type="Button" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Загрузить профиль"
+
 [node name="NewGameButton" type="Button" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2

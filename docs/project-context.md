@@ -30,6 +30,7 @@ For base menu, world map, territories, resources, days, death consequences, or c
 
 - `docs/architecture/campaign-systems.md`
 - `docs/architecture/data-model.md`
+- `docs/architecture/save-systems.md`
 
 For expeditions, liberation missions, rooms, mission results, or roguelite runs:
 
