@@ -18,9 +18,9 @@ var _border_material := StandardMaterial3D.new()
 var _tree_material := StandardMaterial3D.new()
 
 func _ready() -> void:
-	_floor_material.albedo_color = Color(0.20, 0.25, 0.18)
-	_border_material.albedo_color = Color(0.10, 0.12, 0.10)
-	_tree_material.albedo_color = Color(0.08, 0.22, 0.08)
+	_floor_material.albedo_color = Color(0.38, 0.42, 0.34)
+	_border_material.albedo_color = Color(0.22, 0.24, 0.20)
+	_tree_material.albedo_color = Color(0.16, 0.32, 0.14)
 	_configure_noise()
 	_generate_level()
 
@@ -49,10 +49,10 @@ func _add_arena_floor() -> void:
 func _add_borders() -> void:
 	var half_x := level_size.x * 0.5
 	var half_z := level_size.y * 0.5
-	_add_box("BorderNorth", Vector3(0.0, border_height * 0.5, -half_z), Vector3(level_size.x, border_height, border_thickness), _border_material, true)
-	_add_box("BorderSouth", Vector3(0.0, border_height * 0.5, half_z), Vector3(level_size.x, border_height, border_thickness), _border_material, true)
-	_add_box("BorderWest", Vector3(-half_x, border_height * 0.5, 0.0), Vector3(border_thickness, border_height, level_size.y), _border_material, true)
-	_add_box("BorderEast", Vector3(half_x, border_height * 0.5, 0.0), Vector3(border_thickness, border_height, level_size.y), _border_material, true)
+	_add_box("BorderNorth", Vector3(0.0, border_height * 0.5, -half_z), Vector3(level_size.x, border_height, border_thickness), _border_material, true, true)
+	_add_box("BorderSouth", Vector3(0.0, border_height * 0.5, half_z), Vector3(level_size.x, border_height, border_thickness), _border_material, true, true)
+	_add_box("BorderWest", Vector3(-half_x, border_height * 0.5, 0.0), Vector3(border_thickness, border_height, level_size.y), _border_material, true, true)
+	_add_box("BorderEast", Vector3(half_x, border_height * 0.5, 0.0), Vector3(border_thickness, border_height, level_size.y), _border_material, true, true)
 
 func _add_noise_trees() -> void:
 	var half_x := level_size.x * 0.5
@@ -79,12 +79,14 @@ func _should_place_tree(position: Vector3) -> bool:
 	return _noise.get_noise_2d(position.x, position.z) < tree_noise_threshold
 
 func _add_tree(position: Vector3) -> void:
-	_add_box("Tree", position, Vector3(tree_size.x, tree_height, tree_size.y), _tree_material, true)
+	_add_box("Tree", position, Vector3(tree_size.x, tree_height, tree_size.y), _tree_material, true, true)
 
-func _add_box(node_name: String, position: Vector3, size: Vector3, material: Material, with_collision: bool) -> StaticBody3D:
+func _add_box(node_name: String, position: Vector3, size: Vector3, material: Material, with_collision: bool, blocks_projectiles: bool = false) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.name = node_name
 	body.position = position
+	if blocks_projectiles:
+		body.add_to_group("projectile_blockers")
 	add_child(body)
 
 	var mesh := BoxMesh.new()

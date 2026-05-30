@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdefaultlight001"]
+
+[ext_resource type="Environment" path="res://resources/environment/default_outdoor_environment.tres" id="1_environment"]
+
+[node name="DefaultOutdoorLighting" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_environment")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 0)
+light_color = Color(1, 0.972, 0.882, 1)
+light_energy = 1.05
+light_angular_size = 0.52
+shadow_enabled = true
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 80.0
+directional_shadow_split_1 = 0.08
+directional_shadow_split_2 = 0.18
+directional_shadow_split_3 = 0.45
+directional_shadow_fade_start = 72.0
+directional_shadow_pancake_size = 20.0
+shadow_bias = 0.06
+shadow_normal_bias = 2.2
+shadow_filter = 2
+shadow_blur = 1.65

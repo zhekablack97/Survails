@@ -1,0 +1,49 @@
+---
+description: Survails campaign, base, territories, expeditions, and data model
+globs: game/scripts/campaign/**,game/scripts/base/**,game/scripts/resources/**,game/scenes/base/**,game/scenes/campaign/**,game/resources/**
+alwaysApply: false
+---
+
+# Campaign & Expedition
+
+## Base
+
+UI-focused menu (Darkest Dungeon-style management screen), not a 3D hub. Shows day, resources, hero/clan status, map/loadout/expedition access.
+
+First actions: talk to clan leader, choose where to go; after first liberation → "go home".
+
+## Territory Map
+
+Node-based continent. Status flow:
+
+```text
+occupied → available → in expedition → liberated
+```
+
+Each node: id, name, biome, threat, neighbors, mission type, rewards, story flags.
+
+## Time & Death
+
+Campaign time = **days**. On success: `world_day += 1`. On hero death: recovery days added, enemy pressure may increase, territory stays occupied, temp loot may be lost.
+
+## Resources (ResourceWallet)
+
+Core: `Food`, `Ore`, `SoulEnergy`, `People`. Later: `Renown`, `Influence`.
+
+Loot: expedition runtime state first → base storage after successful mission result.
+
+## Expedition (LiberationMission)
+
+One roguelite run clears all required rooms/zones. `ExpeditionRoot` owns run state: territory, loadout, room sequence, current index, temp loot, result.
+
+Room = combat space (field, ruins, nest, etc.), not necessarily indoors. First prototype: small sequence (e.g. 3 rooms); current combat test uses single arena.
+
+## Data Model
+
+Static data → Godot `Resource` (`TerritoryData`, `RoomData`, `AbilityData`, `EnemyData`, `FactionData`, `ItemData`, etc.).
+
+Runtime state (`CampaignState`, expedition run state) separate from static definitions. Add new content via data + focused scenes, not by rewriting core systems.
+
+## Future (do not implement in MVP)
+
+`InfiltrationMission`, `HuntMission`, `DefenseMission`, `StoryMission`; faction politics; `ClanPower` formulas.

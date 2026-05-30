@@ -1,0 +1,34 @@
+---
+description: Use Context7 MCP for library/Godot API docs; invoke Superpowers skills for planning and debugging
+alwaysApply: true
+---
+
+# Agent Tooling
+
+## Context7 (MCP)
+
+Configured in `.cursor/mcp.json`. For Godot 4, GDScript, or any library API:
+
+- Use Context7 MCP before guessing method names or engine behavior.
+- Resolve library ID, then query focused docs (e.g. CharacterBody3D, Area3D, TranslationServer).
+- Prefer Context7 over web search for API reference.
+
+## Superpowers (`.cursor/skills/`)
+
+Skills load from project `.cursor/skills/`. Read relevant SKILL.md before:
+
+- New features → `brainstorming`, then `writing-plans`
+- Implementation → `executing-plans` or `subagent-driven-development`
+- Bugs → `systematic-debugging`
+- Before "done" → `verification-before-completion`
+- After coding → `code-simplifier`
+
+See `AGENTS.md` for full workflow. Survails rules in `.cursor/rules/` take precedence over skill defaults.
+
+## Session hook
+
+`.cursor/hooks.json` injects `using-superpowers` at session start when Git Bash is available.
+
+## Plugin alternative
+
+For marketplace updates: `/plugin-add superpowers` in Agent chat (optional; project skills already vendored).

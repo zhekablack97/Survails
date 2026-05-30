@@ -1,0 +1,60 @@
+---
+description: Survails Godot project structure, scenes, and autoloads
+globs: game/**/*
+alwaysApply: false
+---
+
+# Godot Project Structure
+
+Root: `game/`. Entry scene: `res://scenes/menu/MainMenu.tscn` (target flow uses `Boot.tscn` → `BaseMenu.tscn` later).
+
+## Target Scene Flow
+
+```text
+Boot → BaseMenu → WorldMap / LoadoutMenu / ExpeditionRoot
+ExpeditionRoot → CombatRoom → MissionResult → BaseMenu
+```
+
+Current playable combat prototype: `scenes/expedition/TestExpedition.tscn`.
+
+## Folder Layout
+
+```text
+scenes/   boot, base, campaign, expedition, rooms, player, enemies, abilities, vfx, dev
+scripts/  core, campaign, combat, player, enemies, rooms, resources, ui, menu, story
+resources/  abilities, territories, rooms, factions, stats
+assets/   models, materials, audio, textures
+localization/  translations.csv (+ imported .translation)
+```
+
+Do not mix gameplay systems, scenes, assets, and tunable data randomly.
+
+## Autoloads
+
+Current: `LocalizationSettings`, `DisplaySettings`.
+
+Planned: `GameState`, `SceneLoader`, `CampaignState`, `WorldClock`, `ResourceWallet`, `ProjectPaths`.
+
+## Technical Defaults
+
+- Player: `CharacterBody3D`; camera: fixed isometric `Camera3D`.
+- Hitboxes: `Area3D`; tunable data: Godot `Resource` files.
+- Physics: Jolt; gravity from `ProjectSettings`; spawn living bodies at `y = 1.2`.
+- Dev shortcut: `DevLevelButton.tscn` → `TestExpedition.tscn` (temporary; remove when real nav exists).
+
+## Input Actions (project.godot)
+
+`move_forward/back/left/right`, `spell_fire` (1), `spell_ice` (2). Mouse click binding for attack is deferred.
+
+## Default 3D Lighting
+
+Reuse for outdoor combat scenes:
+
+- `resources/environment/default_outdoor_environment.tres`
+- `scenes/shared/DefaultOutdoorLighting.tscn` (instance in 3D scenes)
+
+Project default environment is registered in `project.godot`.
+
+## New 3D Placeholders
+
+Visible `MeshInstance3D` nodes should cast shadows unless there is a specific reason not to.

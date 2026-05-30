@@ -92,16 +92,35 @@ This generator is a prototype scaffold, not the final biome system. Later versio
 
 ## Lighting And Shadows
 
-`TestExpedition.tscn` uses a `DirectionalLight3D` with shadows enabled.
+3D combat scenes should reuse the project default outdoor lighting rig.
+
+Shared assets:
+
+- environment resource: `game/resources/environment/default_outdoor_environment.tres`;
+- lighting scene: `game/scenes/shared/DefaultOutdoorLighting.tscn` (`WorldEnvironment` + sun `DirectionalLight3D`);
+- project default: `rendering/environment/defaults/default_environment` in `game/project.godot`.
+
+Default outdoor look targets a readable UE-like starter scene:
+
+- procedural sky background;
+- ambient light from sky (not flat color fill);
+- ACES tonemap with mild exposure;
+- high-quality soft directional shadows: 8192 shadow map, 32-bit depth, PCF13 + PCSS penumbra, extra `shadow_blur`, 4 tuned cascades;
+- no SSAO on the arena floor (avoids camera-motion shimmer);
+- warm directional sun with pleasant soft penumbra via `light_angular_size`;
+- `DirectionalLight3D.shadow_enabled = true`.
+
+`TestExpedition.tscn` instances `DefaultOutdoorLighting.tscn`.
 
 Current lighting rules:
 
-- `DirectionalLight3D.shadow_enabled = true`;
 - generated arena meshes explicitly use `GeometryInstance3D.SHADOW_CASTING_SETTING_ON`;
 - the player placeholder mesh casts shadows;
-- the environment has low ambient light so shadows remain visible without making the scene unreadable.
+- shadows stay visible, but ambient sky fill prevents pitch-black unlit areas.
 
 When adding new 3D placeholder objects, props, enemies, or VFX meshes, make sure their visible `MeshInstance3D` nodes can cast shadows unless there is a specific reason not to.
+
+For new 3D scenes, instance `DefaultOutdoorLighting.tscn` or rely on the project default environment.
 
 ## Expedition State
 

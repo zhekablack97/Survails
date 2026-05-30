@@ -1,0 +1,22 @@
+[gd_resource type="Environment" format=3 uid="uid://bcw2icuovjb2w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_outdoor"]
+sky_top_color = Color(0.32, 0.52, 0.88, 1)
+sky_horizon_color = Color(0.72, 0.78, 0.84, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.18, 0.2, 0.17, 1)
+ground_horizon_color = Color(0.52, 0.55, 0.48, 1)
+sun_angle_max = 35.0
+sun_curve = 0.04
+
+[sub_resource type="Sky" id="Sky_outdoor"]
+sky_material = SubResource("ProceduralSkyMaterial_outdoor")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_outdoor")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.85
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.05
