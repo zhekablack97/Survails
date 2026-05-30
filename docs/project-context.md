@@ -32,6 +32,12 @@ For base menu, world map, territories, resources, days, death consequences, or c
 - `docs/architecture/data-model.md`
 - `docs/architecture/save-systems.md`
 
+For inventory, equipment, item stats, backpack UI, character window, chests, loot items, or defense/weight:
+
+- `docs/architecture/inventory-systems.md`
+- `docs/architecture/save-systems.md`
+- `docs/architecture/combat-systems.md`
+
 For expeditions, liberation missions, rooms, mission results, or roguelite runs:
 
 - `docs/architecture/expedition-systems.md`
