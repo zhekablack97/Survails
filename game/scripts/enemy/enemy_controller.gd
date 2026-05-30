@@ -101,7 +101,8 @@ func _damage_player() -> void:
 		return
 	var player_health := player.get_node_or_null("Health")
 	if player_health != null and player_health.has_method("apply_damage"):
-		player_health.apply_damage(contact_damage)
+		var final_damage := maxi(1, contact_damage - InventoryManager.get_equipped_defense())
+		player_health.apply_damage(final_damage)
 
 func _shoot(direction_to_player: Vector3) -> void:
 	var parent := projectile_parent if projectile_parent != null else get_tree().current_scene

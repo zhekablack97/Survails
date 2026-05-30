@@ -62,3 +62,14 @@ The current display policy:
 - center the window on the current screen.
 
 This is a first desktop-friendly default. Later, add an in-game settings menu for fullscreen, borderless, resolution presets, and UI scale.
+
+## First Settings Menu
+
+The expedition pause menu includes the first settings slice:
+
+- `Continue`;
+- `Inventory`;
+- `Settings`;
+- language buttons for Russian and English.
+
+The current language buttons call `TranslationServer.set_locale("ru")` or `TranslationServer.set_locale("en")` directly. This is acceptable for the first prototype, but future settings should route through a single localization/display settings service so language, fullscreen, resolution presets, and UI scale share one persistence path.

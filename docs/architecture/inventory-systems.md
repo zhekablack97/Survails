@@ -20,6 +20,10 @@ This is a prototype system. It should stay simple enough to iterate while keepin
 
 Initial item definitions are plain data in code, not final `.tres` assets.
 
+Implemented file:
+
+- `game/scripts/items/item_database.gd`
+
 Each item should have:
 
 - stable `id`;
@@ -54,6 +58,8 @@ final_damage = max(1, incoming_damage - equipped_defense)
 
 Weight is displayed but has no gameplay penalty yet. Later it can affect movement speed, dodge, stamina, or carrying limits.
 
+Runtime inventory state is owned by the `InventoryManager` autoload at `game/scripts/inventory/inventory_manager.gd`.
+
 ## Inventory UI
 
 The inventory window is available:
@@ -71,6 +77,8 @@ Items are shown as colored cube placeholders so prototype equipment is visually 
 
 The UI should support drag/drop from backpack to equipment slots. If an equipped slot is occupied, the old item returns to the backpack.
 
+Current prototype interaction is click-select first: click an item in the backpack, then click a compatible equipment slot. True mouse drag/drop can be layered on top after this data path is proven stable.
+
 ## Expedition Pause Menu
 
 Pressing `Esc` during expedition opens a pause menu:
@@ -80,6 +88,11 @@ Pressing `Esc` during expedition opens a pause menu:
 - settings.
 
 Settings first contains only language selection and should reuse the existing localization flow.
+
+Implemented files:
+
+- `game/scripts/ui/inventory_window.gd`;
+- `game/scripts/ui/pause_menu.gd`.
 
 ## Chests
 
@@ -93,6 +106,10 @@ Rules:
 - opened chests visibly change state.
 
 Chest placement belongs to the generated level layer. Chest interaction and loot emission belong to a focused chest controller.
+
+Implemented chest script:
+
+- `game/scripts/loot/chest_controller.gd`
 
 ## Save Integration
 

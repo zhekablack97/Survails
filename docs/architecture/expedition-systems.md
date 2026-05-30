@@ -122,6 +122,20 @@ When adding new 3D placeholder objects, props, enemies, or VFX meshes, make sure
 
 For new 3D scenes, instance `DefaultOutdoorLighting.tscn` or rely on the project default environment.
 
+## First Loot Chests
+
+Generated arenas spawn a few placeholder chests through `game/scripts/loot/chest_controller.gd`.
+
+Current chest rules:
+
+- chests are brown cube placeholders with collision and shadows;
+- the player opens a nearby chest with `F`;
+- each chest grants one random test item through `InventoryManager.add_item`;
+- opened chests cannot be looted again;
+- an opened chest darkens visually.
+
+The chest controller owns interaction and loot granting. The level generator owns where chests appear.
+
 ## Expedition State
 
 `ExpeditionRoot` should own the temporary state of the current run:

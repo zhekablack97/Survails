@@ -1,5 +1,7 @@
 extends Node3D
 
+const ChestControllerScene := preload("res://scripts/loot/chest_controller.gd")
+
 @export var level_size := Vector2(96.0, 96.0)
 @export var floor_height := 0.2
 @export var border_height := 2.0
@@ -11,6 +13,11 @@ extends Node3D
 @export var spawn_safe_radius := 10.0
 @export var noise_seed := 1337
 @export var noise_frequency := 0.075
+@export var chest_positions: Array[Vector3] = [
+	Vector3(-18.0, 0.6, -14.0),
+	Vector3(16.0, 0.6, 12.0),
+	Vector3(-10.0, 0.6, 20.0)
+]
 
 var _noise := FastNoiseLite.new()
 var _floor_material := StandardMaterial3D.new()
@@ -36,6 +43,7 @@ func _generate_level() -> void:
 	_add_arena_floor()
 	_add_borders()
 	_add_noise_trees()
+	_add_chests()
 
 func _add_arena_floor() -> void:
 	_add_box(
@@ -80,6 +88,13 @@ func _should_place_tree(position: Vector3) -> bool:
 
 func _add_tree(position: Vector3) -> void:
 	_add_box("Tree", position, Vector3(tree_size.x, tree_height, tree_size.y), _tree_material, true, true)
+
+func _add_chests() -> void:
+	for chest_position in chest_positions:
+		var chest := ChestControllerScene.new() as ChestController
+		chest.name = "Chest"
+		add_child(chest)
+		chest.global_position = chest_position
 
 func _add_box(node_name: String, position: Vector3, size: Vector3, material: Material, with_collision: bool, blocks_projectiles: bool = false) -> StaticBody3D:
 	var body := StaticBody3D.new()

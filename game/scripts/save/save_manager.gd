@@ -18,7 +18,7 @@ func _ready() -> void:
 func create_profile(slot_id: int) -> Dictionary:
 	_validate_slot(slot_id)
 	active_slot_id = slot_id
-	active_profile = _create_default_profile(slot_id)
+	active_profile = _normalize_profile(_create_default_profile(slot_id))
 	save_active_profile()
 	_save_active_slot()
 	active_profile_changed.emit(active_profile)
@@ -37,7 +37,7 @@ func load_profile(slot_id: int) -> bool:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return false
 	active_slot_id = slot_id
-	active_profile = parsed
+	active_profile = _normalize_profile(parsed)
 	active_profile["slot_id"] = slot_id
 	_save_active_slot()
 	active_profile_changed.emit(active_profile)
@@ -98,6 +98,13 @@ func add_money(amount: int) -> void:
 func get_money() -> int:
 	return int(active_profile.get("money", 0)) if has_active_profile() else 0
 
+func set_inventory_state(inventory: Array, equipment: Dictionary) -> void:
+	if not has_active_profile():
+		return
+	active_profile["inventory"] = inventory.duplicate()
+	active_profile["equipment"] = equipment.duplicate()
+	save_active_profile()
+
 func get_world_day() -> int:
 	return int(active_profile.get("world_day", 1)) if has_active_profile() else 1
 
@@ -109,9 +116,31 @@ func _create_default_profile(slot_id: int) -> Dictionary:
 		"profile_name": "Hero %d" % slot_id,
 		"money": 0,
 		"world_day": 1,
+		"inventory": [],
+		"equipment": {
+			"weapon": "",
+			"armor": "",
+			"boots": "",
+			"accessory": ""
+		},
 		"created_at_unix": now,
 		"updated_at_unix": now
 	}
+
+func _normalize_profile(profile: Dictionary) -> Dictionary:
+	if not profile.has("inventory") or typeof(profile["inventory"]) != TYPE_ARRAY:
+		profile["inventory"] = []
+	if not profile.has("equipment") or typeof(profile["equipment"]) != TYPE_DICTIONARY:
+		profile["equipment"] = {
+			"weapon": "",
+			"armor": "",
+			"boots": "",
+			"accessory": ""
+		}
+	for slot in ["weapon", "armor", "boots", "accessory"]:
+		if not profile["equipment"].has(slot):
+			profile["equipment"][slot] = ""
+	return profile
 
 func _save_active_slot() -> void:
 	_ensure_save_dir()

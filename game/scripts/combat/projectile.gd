@@ -109,7 +109,10 @@ func _try_apply_damage(body: Node3D) -> bool:
 	var health := body.get_node_or_null("Health")
 	if health == null or not health.has_method("apply_damage"):
 		return false
-	health.apply_damage(damage)
+	var final_damage := damage
+	if target_group == "player":
+		final_damage = maxi(1, damage - InventoryManager.get_equipped_defense())
+	health.apply_damage(final_damage)
 	return true
 
 func _blocks_projectile(body: Node3D) -> bool:

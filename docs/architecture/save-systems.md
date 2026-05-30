@@ -19,8 +19,12 @@ Current saved fields:
 - `profile_name` placeholder;
 - `money`;
 - `world_day`;
+- `inventory` as an array of item IDs;
+- `equipment` as a slot-to-item-ID dictionary;
 - `created_at_unix`;
 - `updated_at_unix`.
+
+Inventory saves store stable item IDs only. Static item names, descriptions, defense, weight, and placeholder colors are resolved from the item database at runtime.
 
 ## Main Menu Flow
 

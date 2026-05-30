@@ -135,3 +135,13 @@ Current rule:
 Spawn height rule: living `CharacterBody3D` combat bodies should start slightly above ground collision, not exactly touching it. This avoids first-frame collision recovery pushing the body upward in Jolt. Current prototype spawn height is `y = 1.2` for the player and first enemies.
 
 Ranged enemy projectile spawn height is intentionally lower than the enemy visual center. Current `EnemyController.projectile_spawn_height` is `0.35`, so cube shots travel through the player body instead of over the player placeholder.
+
+## Equipment Defense
+
+Equipped defense from `InventoryManager` reduces incoming enemy damage with flat action-game mitigation:
+
+```text
+final_damage = max(1, incoming_damage - InventoryManager.get_equipped_defense())
+```
+
+This applies to melee contact damage and enemy projectiles. The minimum damage stays `1` so enemies remain threatening even when prototype defense values are higher than base enemy damage.
