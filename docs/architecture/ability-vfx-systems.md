@@ -63,3 +63,22 @@ A sword wave can have:
 The hit area decides damage. The visual effect makes it feel powerful. Keeping those separate prevents visual iteration from breaking combat rules.
 
 VFX details are not locked yet. The stable decision is that gameplay logic and visual presentation stay separate so effects can be improved without changing damage rules.
+
+## Grimoire Prototype Spells
+
+The first spell implementation treats the player magic kit as an early grimoire scaffold. The player can cast two placeholder spells from keyboard keys:
+
+- `1`: fire spell, represented by a red sphere projectile;
+- `2`: ice spell, represented by a light blue/cyan sphere projectile.
+
+Both currently use the same gameplay behavior:
+
+- spawned by `game/scripts/combat/spell_caster.gd`;
+- represented by `game/scripts/combat/spell_projectile.gd`;
+- inherit projectile behavior from `game/scripts/combat/projectile.gd`;
+- deal `10` damage;
+- damage only nodes in the `enemies` group.
+
+This keeps the grimoire expandable: future spells can add cooldowns, costs, unlock state, special VFX, area effects, status effects, or different projectile movement without hardcoding every spell inside the player controller.
+
+Enemy projectiles use the same projectile base through `game/scripts/combat/enemy_projectile.gd`. They are small cube projectiles, damage only the `player` group, and intentionally pass through enemies.

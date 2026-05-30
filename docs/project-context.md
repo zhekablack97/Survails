@@ -53,6 +53,7 @@ For resources, Godot `Resource` files, territory data, room data, ability data, 
 For the first implementation milestone or MVP scope:
 
 - `docs/plans/vertical-slice.md`
+- `docs/plans/gameplay-combat-slice.md`
 
 ## Current Core Decisions
 

@@ -76,10 +76,10 @@ $scene = Get-Content "game/scenes/expedition/TestExpedition.tscn" -Raw
 $sceneChecks = @(
     "res://scripts/rooms/test_level_generator.gd",
     "res://scripts/player/follow_camera.gd",
-    '[node name="LevelRoot" type="Node3D" parent="."]',
-    '[node name="Camera3D" type="Camera3D" parent="."]',
+    '[node name="LevelRoot" type="Node3D" parent="."',
+    '[node name="Camera3D" type="Camera3D" parent="."',
     'target_path = NodePath("../PlayerCube")',
-    '[node name="PlayerCube" type="CharacterBody3D" parent="."]'
+    '[node name="PlayerCube" type="CharacterBody3D" parent="."'
 )
 
 foreach ($needle in $sceneChecks) {

@@ -49,9 +49,9 @@ $scene = Get-Content "game/scenes/expedition/TestExpedition.tscn" -Raw
 $sceneChecks = @(
     'res://scripts/player/player_controller.gd',
     '[node name="PlayerCube" type="CharacterBody3D"',
-    '[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube"]',
-    '[node name="PlayerCollision" type="CollisionShape3D" parent="PlayerCube"]',
-    '[node name="Camera3D" type="Camera3D" parent="."]'
+    '[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube"',
+    '[node name="PlayerCollision" type="CollisionShape3D" parent="PlayerCube"',
+    '[node name="Camera3D" type="Camera3D" parent="."'
 )
 
 foreach ($needle in $sceneChecks) {

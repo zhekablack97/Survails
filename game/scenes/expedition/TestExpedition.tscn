@@ -1,15 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://bq3a3bwf3wjd8"]
 
-[ext_resource type="Script" path="res://scripts/expedition/test_expedition.gd" id="1_test_expedition"]
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="2_player_controller"]
-[ext_resource type="Script" path="res://scripts/rooms/test_level_generator.gd" id="3_level_generator"]
-[ext_resource type="Script" path="res://scripts/player/follow_camera.gd" id="4_follow_camera"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_player"]
-size = Vector3(1, 1, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
-size = Vector3(1, 1, 1)
+[ext_resource type="Script" uid="uid://cy8c0o3j4u3iy" path="res://scripts/expedition/test_expedition.gd" id="1_test_expedition"]
+[ext_resource type="Script" uid="uid://c543snfk8eknu" path="res://scripts/player/player_controller.gd" id="2_player_controller"]
+[ext_resource type="Script" uid="uid://ma6dxgu0gxdr" path="res://scripts/rooms/test_level_generator.gd" id="3_level_generator"]
+[ext_resource type="Script" uid="uid://3nxp3lpe44o6" path="res://scripts/player/follow_camera.gd" id="4_follow_camera"]
 
 [sub_resource type="Environment" id="Environment_default"]
 background_mode = 1
@@ -18,43 +12,51 @@ ambient_light_source = 2
 ambient_light_color = Color(0.25, 0.28, 0.25, 1)
 ambient_light_energy = 0.35
 
-[node name="TestExpedition" type="Node3D"]
+[sub_resource type="BoxMesh" id="BoxMesh_player"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
+
+[node name="TestExpedition" type="Node3D" unique_id=835231257]
 script = ExtResource("1_test_expedition")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=726562329]
 environment = SubResource("Environment_default")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2123710788]
 transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 0, 6, 0)
 light_energy = 1.6
 shadow_enabled = true
 shadow_bias = 0.03
 
-[node name="LevelRoot" type="Node3D" parent="."]
+[node name="LevelRoot" type="Node3D" parent="." unique_id=340021732]
 script = ExtResource("3_level_generator")
 
-[node name="PlayerCube" type="CharacterBody3D" parent="."]
+[node name="PlayerCube" type="CharacterBody3D" parent="." unique_id=2061872554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("2_player_controller")
 
-[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube"]
+[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube" unique_id=584125533]
 cast_shadow = 1
 mesh = SubResource("BoxMesh_player")
 
-[node name="PlayerCollision" type="CollisionShape3D" parent="PlayerCube"]
+[node name="PlayerCollision" type="CollisionShape3D" parent="PlayerCube" unique_id=1946107725]
 shape = SubResource("BoxShape3D_player")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=28319029]
 transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 12, 12)
 script = ExtResource("4_follow_camera")
 target_path = NodePath("../PlayerCube")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=892851293]
 
-[node name="FinishButton" type="Button" parent="CanvasLayer"]
+[node name="FinishButton" type="Button" parent="CanvasLayer" unique_id=1932714657]
 unique_name_in_owner = true
-offset_left = 24.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
 offset_top = 24.0
-offset_right = 180.0
+offset_right = -24.0
 offset_bottom = 56.0
+
+
 text = "UI_FINISH_EXPEDITION"

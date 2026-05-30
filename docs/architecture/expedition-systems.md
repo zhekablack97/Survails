@@ -117,3 +117,19 @@ When adding new 3D placeholder objects, props, enemies, or VFX meshes, make sure
 - hero run state.
 
 Permanent campaign state should only be changed when the expedition ends and its result is applied.
+
+## First Enemy Waves
+
+The first arena combat loop uses `game/scripts/enemy/enemy_spawner.gd`.
+
+Current behavior:
+
+- wave 1 spawns immediately when `TestExpedition` starts;
+- wave 2 spawns as reinforcements after wave 1 is cleared;
+- victory is reported after wave 2 is cleared;
+- enemies are oval placeholder bodies;
+- melee enemies chase into contact range;
+- ranged enemies try to stay near `5` meters and shoot cube projectiles;
+- enemies have `30` HP and deal `5` damage.
+
+Enemy movement is implemented in `game/scripts/enemy/enemy_controller.gd`. It uses direct pursuit plus a small raycast steering avoidance prototype so enemies can try to slide around generated obstacles. This is a prototype AI layer and can later be replaced by Godot `NavigationAgent3D` once runtime navigation for generated arenas is introduced.

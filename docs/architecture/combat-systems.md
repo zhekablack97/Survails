@@ -99,3 +99,25 @@ Player dies in CombatRoom
 -> ExpeditionRoot creates failed MissionResult
 -> Campaign systems apply soul recovery and day advancement
 ```
+
+## First Gameplay Combat Slice
+
+The first playable combat slice is wired into `game/scenes/expedition/TestExpedition.tscn` through `game/scripts/expedition/test_expedition.gd`.
+
+Runtime combat setup currently creates:
+
+- `Health` on the player with `100` HP;
+- `SpellCaster` on the player;
+- `ProjectileRoot` for player and enemy projectiles;
+- `EnemySpawner` for two waves;
+- `CombatHud` for HP and result screens.
+
+Initial combat numbers:
+
+- player HP: `100`;
+- player spell damage: `10`;
+- enemy HP: `30`;
+- enemy damage: `5`;
+- ranged enemy preferred distance: about `5` meters.
+
+The player dies when HP reaches zero. Expedition combat then pauses and shows a death screen with a clan return button. When all enemy waves are cleared, combat pauses and shows a victory screen with the same return flow.
