@@ -2,12 +2,17 @@ extends CharacterBody3D
 
 @export var move_speed := 6.0
 @export var aim_ray_length := 1000.0
+@export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var move_direction := Vector3(input_vector.x, 0.0, input_vector.y)
 	velocity.x = move_direction.x * move_speed
 	velocity.z = move_direction.z * move_speed
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	else:
+		velocity.y = 0.0
 	move_and_slide()
 	_face_mouse_on_ground()
 

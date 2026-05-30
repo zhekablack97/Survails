@@ -1,4 +1,4 @@
-﻿extends CharacterBody3D
+extends CharacterBody3D
 class_name EnemyController
 
 enum AttackMode { MELEE, RANGED }
@@ -15,6 +15,7 @@ const EnemyProjectileScene := preload("res://scripts/combat/enemy_projectile.gd"
 @export var attack_cooldown := 1.0
 @export var projectile_speed := 10.0
 @export var obstacle_probe_distance := 2.2
+@export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 var player: Node3D
 var projectile_parent: Node
@@ -45,6 +46,10 @@ func _physics_process(delta: float) -> void:
 	var desired_direction := _desired_direction(direction_to_player, distance)
 	velocity.x = desired_direction.x * move_speed
 	velocity.z = desired_direction.z * move_speed
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	else:
+		velocity.y = 0.0
 	move_and_slide()
 	look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
 	_try_attack(distance, direction_to_player)

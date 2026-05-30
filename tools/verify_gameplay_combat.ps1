@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 $requiredFiles = @(
     "game/scripts/combat/health.gd",
@@ -44,6 +44,8 @@ Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var max_health
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var contact_damage := 5'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var preferred_range := 5.0'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'intersect_ray'
+Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'ProjectSettings.get_setting("physics/3d/default_gravity")'
+Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'is_on_floor()'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'elif attack_mode == AttackMode.RANGED:'
 Assert-Contains "game/scenes/expedition/TestExpedition.tscn" 'anchor_left = 1.0'
 Assert-Contains "game/scenes/expedition/TestExpedition.tscn" 'offset_left = -180.0'
@@ -75,5 +77,3 @@ foreach ($script in $allScripts) {
 }
 
 Write-Host "Gameplay combat verification passed."
-
-

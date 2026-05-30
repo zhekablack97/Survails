@@ -121,3 +121,13 @@ Initial combat numbers:
 - ranged enemy preferred distance: about `5` meters.
 
 The player dies when HP reaches zero. Expedition combat then pauses and shows a death screen with a clan return button. When all enemy waves are cleared, combat pauses and shows a victory screen with the same return flow.
+## Gravity And Grounding
+
+Player and enemy bodies use normal `CharacterBody3D` gravity instead of a fixed Y lock. This keeps the combat prototype compatible with future uneven terrain: floors, borders, and placeholder trees stay as static collision, while living combat bodies fall downward and settle on whatever ground collision is below them.
+
+Current rule:
+
+- player and enemies read `physics/3d/default_gravity` from `ProjectSettings`;
+- `velocity.y` is reduced while the body is not on the floor;
+- `velocity.y` is reset to `0` while grounded;
+- magic projectiles stay gravity-free for now so spells fly straight.

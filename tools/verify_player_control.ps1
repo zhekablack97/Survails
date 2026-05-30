@@ -36,7 +36,9 @@ $scriptChecks = @(
     "move_right",
     "intersect_ray",
     "look_at",
-    "move_and_slide"
+    "move_and_slide",
+    "gravity",
+    "is_on_floor"
 )
 
 foreach ($needle in $scriptChecks) {
