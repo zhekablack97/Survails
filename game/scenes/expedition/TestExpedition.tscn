@@ -14,6 +14,9 @@ size = Vector3(1, 1, 1)
 [sub_resource type="Environment" id="Environment_default"]
 background_mode = 1
 background_color = Color(0.12, 0.13, 0.13, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.28, 0.25, 1)
+ambient_light_energy = 0.35
 
 [node name="TestExpedition" type="Node3D"]
 script = ExtResource("1_test_expedition")
@@ -24,6 +27,8 @@ environment = SubResource("Environment_default")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 0, 6, 0)
 light_energy = 1.6
+shadow_enabled = true
+shadow_bias = 0.03
 
 [node name="LevelRoot" type="Node3D" parent="."]
 script = ExtResource("3_level_generator")
@@ -33,6 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("2_player_controller")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube"]
+cast_shadow = 1
 mesh = SubResource("BoxMesh_player")
 
 [node name="PlayerCollision" type="CollisionShape3D" parent="PlayerCube"]

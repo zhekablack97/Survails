@@ -90,6 +90,19 @@ Current prototype behavior:
 
 This generator is a prototype scaffold, not the final biome system. Later versions can add different obstacle types, biome-specific noise settings, clear paths, spawn points, chests, resources, enemy wave definitions, and visual dressing.
 
+## Lighting And Shadows
+
+`TestExpedition.tscn` uses a `DirectionalLight3D` with shadows enabled.
+
+Current lighting rules:
+
+- `DirectionalLight3D.shadow_enabled = true`;
+- generated arena meshes explicitly use `GeometryInstance3D.SHADOW_CASTING_SETTING_ON`;
+- the player placeholder mesh casts shadows;
+- the environment has low ambient light so shadows remain visible without making the scene unreadable.
+
+When adding new 3D placeholder objects, props, enemies, or VFX meshes, make sure their visible `MeshInstance3D` nodes can cast shadows unless there is a specific reason not to.
+
 ## Expedition State
 
 `ExpeditionRoot` should own the temporary state of the current run:

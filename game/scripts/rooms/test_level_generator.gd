@@ -94,6 +94,7 @@ func _add_box(node_name: String, position: Vector3, size: Vector3, material: Mat
 	mesh_instance.name = "%sMesh" % node_name
 	mesh_instance.mesh = mesh
 	mesh_instance.material_override = material
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	body.add_child(mesh_instance)
 
 	if with_collision:
