@@ -25,8 +25,8 @@ $projectChecks = @(
     'DisplaySettings="*res://scripts/core/display_settings.gd"',
     'locale/translations=PackedStringArray("res://localization/translations.en.translation", "res://localization/translations.ru.translation")',
     'locale/test="ru"',
-    "window/size/viewport_width=1920",
-    "window/size/viewport_height=1080",
+    "window/size/viewport_width=1200",
+    "window/size/viewport_height=800",
     'window/stretch/mode="canvas_items"',
     'window/stretch/aspect="expand"'
 )
@@ -70,7 +70,7 @@ $displayScript = Get-Content "game/scripts/core/display_settings.gd" -Raw
 $displayChecks = @(
     "MAX_WINDOW_SIZE",
     "MAX_WINDOW_SIZE := Vector2i(1200, 800)",
-    "BASE_WINDOW_SIZE",
+    "BASE_WINDOW_SIZE := Vector2i(1200, 800)",
     "DisplayServer.screen_get_size",
     "DisplayServer.window_set_size",
     "DisplayServer.window_set_position"

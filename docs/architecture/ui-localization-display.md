@@ -42,7 +42,7 @@ The project should not start in Godot's tiny default window.
 
 Base viewport:
 
-- `1920x1080`
+- `1200x800`
 
 Stretch:
 
@@ -56,7 +56,7 @@ Runtime display setup is handled by:
 
 The current display policy:
 
-- use `1920x1080` when the screen can fit it;
+- use `1200x800` when the screen can fit it;
 - reduce the window if the player's screen is smaller;
 - cap the default window size at `1200x800`;
 - center the window on the current screen.
