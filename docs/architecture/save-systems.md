@@ -37,6 +37,8 @@ The first version does not ask for a character name. This keeps the prototype cl
 
 Enemies emit a `money_dropped` signal on death. `TestExpedition` spawns a yellow thin cylinder `MoneyPickup` at the death position.
 
+Current enemy money drop rule: each enemy has a `1/3` drop chance (`money_drop_chance := 0.33`). If money drops, the pickup amount is rolled randomly from `1` to `10`.
+
 Money picked up during an expedition is temporary `_pending_money`. It appears in the combat HUD but is not committed to the profile until the player exits through the gate and chooses `Вернуться в поселение`. If the player dies, pending money is discarded for this prototype.
 
 ## Exit Gate Flow

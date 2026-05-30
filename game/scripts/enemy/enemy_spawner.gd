@@ -17,12 +17,14 @@ var _finished := false
 var _waves := [
 	[
 		{"position": Vector3(-8.0, 1.2, -6.0), "mode": EnemyController.AttackMode.MELEE},
-		{"position": Vector3(8.0, 1.2, -7.0), "mode": EnemyController.AttackMode.RANGED}
+		{"position": Vector3(8.0, 1.2, -7.0), "mode": EnemyController.AttackMode.RANGED},
+		{"position": Vector3(-14.0, 1.2, 0.0), "mode": EnemyController.AttackMode.MELEE}
 	],
 	[
 		{"position": Vector3(-10.0, 1.2, 7.0), "mode": EnemyController.AttackMode.MELEE},
 		{"position": Vector3(0.0, 1.2, -12.0), "mode": EnemyController.AttackMode.MELEE},
-		{"position": Vector3(10.0, 1.2, 6.0), "mode": EnemyController.AttackMode.RANGED}
+		{"position": Vector3(10.0, 1.2, 6.0), "mode": EnemyController.AttackMode.RANGED},
+		{"position": Vector3(14.0, 1.2, -1.0), "mode": EnemyController.AttackMode.RANGED}
 	]
 ]
 
