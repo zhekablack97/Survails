@@ -78,7 +78,9 @@ Items are shown as colored cube placeholders so prototype equipment is visually 
 
 The inventory UI uses a white transparent full-screen backdrop so it reads as a clean modal over the base or expedition scene.
 
-The UI supports drag/drop from backpack to equipment slots. If an equipped slot is occupied, the old item returns to the backpack.
+The UI supports drag/drop from backpack to equipment slots. While dragging, the player sees a semi-transparent preview block for the item. If an equipped slot is occupied, the old item returns to the backpack.
+
+Equipped items can also be dragged back onto the backpack panel to unequip them.
 
 Click-select still works as a fallback: click an item in the backpack, then click a compatible equipment slot.
 

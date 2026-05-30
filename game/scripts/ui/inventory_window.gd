@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name InventoryWindow
 
+const InventoryDragButtonScene := preload("res://scripts/ui/inventory_drag_button.gd")
+
 signal closed
 
 var _root: Control
@@ -91,6 +93,7 @@ func _build_ui() -> void:
 	_backpack_grid.columns = 4
 	_backpack_grid.add_theme_constant_override("h_separation", 8)
 	_backpack_grid.add_theme_constant_override("v_separation", 8)
+	_backpack_grid.set_drag_forwarding(Callable(), _can_drop_on_backpack, _drop_on_backpack)
 	backpack_panel.add_child(_backpack_grid)
 
 	_close_button = Button.new()
@@ -121,9 +124,13 @@ func _rebuild_equipment() -> void:
 		var item_id := str(InventoryManager.equipment.get(slot, ""))
 		var item := ItemDatabase.get_item(item_id)
 		var item_name := LocalizationSettings.translate("UI_EMPTY") if item.is_empty() else _item_name(item, item_id)
-		var button := Button.new()
+		var button := InventoryDragButtonScene.new() as InventoryDragButton
 		button.text = "%s: %s" % [_slot_label(slot), item_name]
 		button.custom_minimum_size = Vector2(300.0, 42.0)
+		button.owner_window = self
+		button.drag_source = "equipment"
+		button.equipment_slot = slot
+		button.item_id = item_id
 		button.set_drag_forwarding(Callable(), _can_drop_on_equipment_slot.bind(slot), _drop_on_equipment_slot.bind(slot))
 		button.pressed.connect(_try_equip_selected.bind(slot))
 		_equipment_panel.add_child(button)
@@ -134,26 +141,16 @@ func _rebuild_backpack() -> void:
 	for index in range(InventoryManager.backpack.size()):
 		var item_id := InventoryManager.backpack[index]
 		var item := ItemDatabase.get_item(item_id)
-		var button := Button.new()
+		var button := InventoryDragButtonScene.new() as InventoryDragButton
 		button.custom_minimum_size = Vector2(112.0, 72.0)
 		button.text = _item_name(item, item_id)
 		button.modulate = item.get("icon_color", Color.WHITE)
-		button.set_drag_forwarding(_get_backpack_drag_data.bind(index), Callable(), Callable())
+		button.owner_window = self
+		button.drag_source = "backpack"
+		button.backpack_index = index
+		button.item_id = item_id
 		button.pressed.connect(_select_backpack_item.bind(index))
 		_backpack_grid.add_child(button)
-
-func _get_backpack_drag_data(_at_position: Vector2, index: int) -> Variant:
-	if index < 0 or index >= InventoryManager.backpack.size():
-		return null
-	var item_id := InventoryManager.backpack[index]
-	var item := ItemDatabase.get_item(item_id)
-	if item.is_empty():
-		return null
-	return {
-		"source": "backpack",
-		"index": index,
-		"item_id": item_id
-	}
 
 func _can_drop_on_equipment_slot(_at_position: Vector2, data: Variant, slot: String) -> bool:
 	if typeof(data) != TYPE_DICTIONARY:
@@ -173,6 +170,17 @@ func _drop_on_equipment_slot(_at_position: Vector2, data: Variant, slot: String)
 		_refresh()
 	else:
 		_update_details(LocalizationSettings.translate("UI_WRONG_SLOT"))
+
+func _can_drop_on_backpack(_at_position: Vector2, data: Variant) -> bool:
+	return typeof(data) == TYPE_DICTIONARY and str(data.get("source", "")) == "equipment"
+
+func _drop_on_backpack(_at_position: Vector2, data: Variant) -> void:
+	if not _can_drop_on_backpack(Vector2.ZERO, data):
+		return
+	var slot := str(data.get("slot", ""))
+	if InventoryManager.unequip_item(slot):
+		_selected_backpack_index = -1
+		_refresh()
 
 func _select_backpack_item(index: int) -> void:
 	_selected_backpack_index = index
@@ -254,6 +262,18 @@ func _item_name(item: Dictionary, item_id: String) -> String:
 
 func _item_description(item: Dictionary) -> String:
 	return LocalizationSettings.translate(str(item.get("description_key", "")))
+
+func create_drag_preview(item: Dictionary, item_id: String) -> Control:
+	var preview := PanelContainer.new()
+	preview.modulate = Color(1.0, 1.0, 1.0, 0.65)
+	var label := Label.new()
+	label.text = _item_name(item, item_id)
+	label.modulate = item.get("icon_color", Color.WHITE)
+	label.custom_minimum_size = Vector2(120.0, 52.0)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	preview.add_child(label)
+	return preview
 
 func _on_locale_changed(_locale: String) -> void:
 	_refresh()
