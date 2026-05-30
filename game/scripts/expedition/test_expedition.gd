@@ -13,6 +13,7 @@ const ExitGateScene := preload("res://scripts/expedition/exit_gate.gd")
 var _player_health: Health
 var _combat_hud: CombatHud
 var _combat_finished := false
+var _expedition_locked := false
 var _pending_money := 0
 var _loot_confirmed := false
 var _exit_gate: ExitGate
@@ -27,7 +28,9 @@ func _ready() -> void:
 	_setup_combat()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and _pause_menu != null and not _combat_finished:
+	if event.is_action_pressed("ui_cancel") and _pause_menu != null and not _expedition_locked:
+		if get_tree().paused and not _pause_menu.visible:
+			return
 		if get_tree().paused:
 			_pause_menu.close()
 		else:
@@ -109,8 +112,9 @@ func _on_money_collected(amount: int) -> void:
 func _on_player_died() -> void:
 	_pending_money = 0
 	_combat_hud.set_pending_money(_pending_money)
-	if _combat_finished:
+	if _expedition_locked:
 		return
+	_expedition_locked = true
 	_combat_finished = true
 	_combat_hud.show_death()
 
@@ -131,10 +135,11 @@ func _spawn_exit_gate() -> void:
 	_exit_gate.exit_entered.connect(_on_exit_gate_entered)
 
 func _on_exit_gate_entered() -> void:
+	_expedition_locked = true
 	_combat_hud.show_exit_gate_menu(_pending_money)
 
 func _on_continue_collecting_requested() -> void:
-	pass
+	_expedition_locked = false
 
 func _open_inventory_from_pause() -> void:
 	if _inventory_window == null:

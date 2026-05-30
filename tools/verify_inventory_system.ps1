@@ -56,6 +56,8 @@ Assert-Contains "game/scripts/ui/chest_loot_window.gd" 'InventoryManager.add_ite
 Assert-Contains "game/scripts/ui/pause_menu.gd" 'class_name ExpeditionPauseMenu'
 Assert-Contains "game/scripts/ui/pause_menu.gd" 'SettingsPanel'
 Assert-Contains "game/scripts/ui/pause_menu.gd" 'LocalizationSettings.set_locale'
+Assert-Contains "game/scripts/expedition/test_expedition.gd" '_expedition_locked'
+Assert-Contains "game/scripts/expedition/test_expedition.gd" 'not _expedition_locked'
 Assert-Contains "game/scripts/loot/chest_controller.gd" 'class_name ChestController'
 Assert-Contains "game/scripts/loot/chest_controller.gd" 'ChestLootWindow'
 Assert-Contains "game/scripts/rooms/test_level_generator.gd" 'ChestController'
