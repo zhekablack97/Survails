@@ -1,7 +1,7 @@
 extends Node
 
 const BASE_WINDOW_SIZE := Vector2i(1920, 1080)
-const MAX_WINDOW_SIZE := Vector2i(2560, 1440)
+const MAX_WINDOW_SIZE := Vector2i(1200, 800)
 const SCREEN_MARGIN := Vector2i(80, 120)
 
 func _ready() -> void:

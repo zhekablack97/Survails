@@ -34,6 +34,10 @@ foreach ($needle in $projectChecks) {
     }
 }
 
+if ($project -match "ï»¿config_version") {
+    throw "project.godot contains a corrupted BOM config_version key."
+}
+
 $translations = Get-Content "game/localization/translations.csv" -Raw
 $translationChecks = @(
     "keys,en,ru",
@@ -57,6 +61,7 @@ if ($localizationScript -notmatch 'TranslationServer.set_locale\("ru"\)') {
 $displayScript = Get-Content "game/scripts/core/display_settings.gd" -Raw
 $displayChecks = @(
     "MAX_WINDOW_SIZE",
+    "MAX_WINDOW_SIZE := Vector2i(1200, 800)",
     "BASE_WINDOW_SIZE",
     "DisplayServer.screen_get_size",
     "DisplayServer.window_set_size",

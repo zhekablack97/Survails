@@ -49,7 +49,7 @@ The current display policy:
 
 - use `1920x1080` when the screen can fit it;
 - reduce the window if the player's screen is smaller;
-- cap the default window size at `2560x1440`;
+- cap the default window size at `1200x800`;
 - center the window on the current screen.
 
 This is a first desktop-friendly default. Later, add an in-game settings menu for fullscreen, borderless, resolution presets, and UI scale.
