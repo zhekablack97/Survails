@@ -9,6 +9,7 @@ var _slot_panel: PanelContainer
 var _slot_title: Label
 var _slot_buttons: Array[Button] = []
 var _slot_mode := SlotMode.NEW_GAME
+var _close_slot_button: Button
 
 func _ready() -> void:
 	%NewGameButton.pressed.connect(_on_new_game_pressed)
@@ -17,6 +18,9 @@ func _ready() -> void:
 	%ExitButton.pressed.connect(_on_exit_pressed)
 	_build_slot_panel()
 	_refresh_continue_button()
+	_refresh_text()
+	if not LocalizationSettings.locale_changed.is_connected(_on_locale_changed):
+		LocalizationSettings.locale_changed.connect(_on_locale_changed)
 
 func _on_new_game_pressed() -> void:
 	_show_slot_panel(SlotMode.NEW_GAME)
@@ -33,8 +37,8 @@ func _on_exit_pressed() -> void:
 
 func _show_slot_panel(mode: SlotMode) -> void:
 	_slot_mode = mode
-	_slot_title.text = "Выберите слот" if mode == SlotMode.NEW_GAME else "Загрузить профиль"
 	_refresh_slot_buttons()
+	_refresh_text()
 	_slot_panel.visible = true
 
 func _hide_slot_panel() -> void:
@@ -59,9 +63,28 @@ func _refresh_slot_buttons() -> void:
 		var exists := bool(entry["exists"])
 		_slot_buttons[index].disabled = _slot_mode == SlotMode.LOAD_PROFILE and not exists
 		if exists:
-			_slot_buttons[index].text = "Слот %d: день %d, деньги %d" % [slot_id, int(entry["world_day"]), int(entry["money"])]
+			_slot_buttons[index].text = LocalizationSettings.translate("UI_SLOT_OCCUPIED") % [
+				slot_id, int(entry["world_day"]), int(entry["money"])
+			]
 		else:
-			_slot_buttons[index].text = "Слот %d: пусто" % slot_id
+			_slot_buttons[index].text = LocalizationSettings.translate("UI_SLOT_EMPTY") % slot_id
+
+func _refresh_text() -> void:
+	%ContinueButton.text = LocalizationSettings.translate("UI_CONTINUE")
+	%LoadProfileButton.text = LocalizationSettings.translate("UI_LOAD_PROFILE")
+	%NewGameButton.text = LocalizationSettings.translate("UI_NEW_GAME")
+	%ExitButton.text = LocalizationSettings.translate("UI_EXIT")
+	if _slot_title != null:
+		_slot_title.text = LocalizationSettings.translate(
+			"UI_CHOOSE_SLOT" if _slot_mode == SlotMode.NEW_GAME else "UI_LOAD_PROFILE"
+		)
+	if _close_slot_button != null:
+		_close_slot_button.text = LocalizationSettings.translate("UI_BACK")
+	if _slot_panel != null and _slot_panel.visible:
+		_refresh_slot_buttons()
+
+func _on_locale_changed(_locale: String) -> void:
+	_refresh_text()
 
 func _build_slot_panel() -> void:
 	_slot_panel = PanelContainer.new()
@@ -93,8 +116,7 @@ func _build_slot_panel() -> void:
 		_slot_buttons.append(button)
 		content.add_child(button)
 
-	var close_button := Button.new()
-	close_button.name = "CloseSlotSelectButton"
-	close_button.text = "Назад"
-	close_button.pressed.connect(_hide_slot_panel)
-	content.add_child(close_button)
+	_close_slot_button = Button.new()
+	_close_slot_button.name = "CloseSlotSelectButton"
+	_close_slot_button.pressed.connect(_hide_slot_panel)
+	content.add_child(_close_slot_button)

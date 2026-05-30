@@ -68,12 +68,10 @@ func _build_ui() -> void:
 	panel.add_child(_settings_panel)
 
 	_ru_button = Button.new()
-	_ru_button.text = "Русский"
 	_ru_button.pressed.connect(func(): LocalizationSettings.set_locale("ru"))
 	_settings_panel.add_child(_ru_button)
 
 	_en_button = Button.new()
-	_en_button.text = "English"
 	_en_button.pressed.connect(func(): LocalizationSettings.set_locale("en"))
 	_settings_panel.add_child(_en_button)
 
@@ -86,6 +84,8 @@ func _refresh_text() -> void:
 	_continue_button.text = LocalizationSettings.translate("UI_CONTINUE")
 	_inventory_button.text = LocalizationSettings.translate("UI_INVENTORY")
 	_settings_button.text = LocalizationSettings.translate("UI_SETTINGS")
+	_ru_button.text = LocalizationSettings.translate("UI_LANG_RU")
+	_en_button.text = LocalizationSettings.translate("UI_LANG_EN")
 
 func _on_locale_changed(_locale: String) -> void:
 	_refresh_text()

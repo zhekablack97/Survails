@@ -1,6 +1,11 @@
 keys,en,ru
 UI_GAME_TITLE,Survails,Сурвейлс
 UI_NEW_GAME,New Game,Новая игра
+UI_CONTINUE,Continue,Продолжить
+UI_LOAD_PROFILE,Load profile,Загрузить профиль
+UI_CHOOSE_SLOT,Choose a slot,Выберите слот
+UI_SLOT_OCCUPIED,"Slot %d: day %d, money %d","Слот %d: день %d, деньги %d"
+UI_SLOT_EMPTY,Slot %d: empty,Слот %d: пусто
 UI_EXIT,Exit,Выход
 UI_NEXT,Next,Далее
 UI_START,Start,Начать
@@ -15,3 +20,44 @@ UI_CHOOSE_DESTINATION,Choose destination,Выберите направление
 UI_FIRST_FIELD,First field,Первое поле
 UI_BACK,Back,Назад
 UI_FINISH_EXPEDITION,Finish expedition,Закончить поход
+UI_MONEY,Money: %d,Деньги: %d
+UI_INVENTORY,Inventory,Инвентарь
+UI_SETTINGS,Settings,Настройки
+UI_CHARACTER,Character,Персонаж
+UI_BACKPACK,Backpack,Рюкзак
+UI_DEFENSE,Defense,Защита
+UI_EQUIPPED_WEIGHT,Equipped weight,Одетый вес
+UI_EMPTY,empty,пусто
+UI_WEAPON,Weapon,Оружие
+UI_ARMOR,Armor,Броня
+UI_BOOTS,Boots,Сапоги
+UI_ACCESSORY,Accessory,Аксессуар
+UI_SELECT_ITEM_HINT,Choose an item in the backpack then press a matching character slot.,Выбери предмет в рюкзаке затем нажми подходящий слот персонажа.
+UI_WRONG_SLOT,This item cannot be equipped in the selected slot.,Этот предмет нельзя надеть в выбранный слот.
+UI_EMPTY_SLOT,Slot is empty.,Слот пуст.
+UI_SLOT,Slot,Слот
+UI_WEIGHT,Weight,Вес
+UI_CHEST,Chest,Сундук
+UI_TAKE,Take,Забрать
+UI_CHEST_HINT,You found an item. Take it to move it into your backpack.,Ты нашел предмет. Забери его чтобы положить в рюкзак.
+UI_HP,HP: %d / %d,HP: %d / %d
+UI_LOOT,Loot: %d,Добыча: %d
+UI_COMBAT_YOU_DIED,You died,Ты погиб
+UI_COMBAT_RETURN_TO_CLAN,Return to clan,Переместиться в клан
+UI_COMBAT_VICTORY_HINT,Enemies defeated. Find the white gate.,Враги побеждены. Найди белые ворота.
+UI_COMBAT_GATE_OPEN,"Gate open\nLoot: %d","Ворота открыты\nДобыча: %d"
+UI_COMBAT_RETURN_SETTLEMENT,Return to settlement,Вернуться в поселение
+UI_COMBAT_CONTINUE_COLLECTING,Continue collecting,Продолжить сборы
+UI_DEV_TEST_LEVEL,Test level,Тестовый уровень
+UI_LANG_RU,Russian,Русский
+UI_LANG_EN,English,English
+ITEM_RED_ARMOR_NAME,Red armor,Красная броня
+ITEM_RED_ARMOR_DESC,Training armor: decent defense and moderate weight.,Учебная броня: заметная защита и умеренный вес.
+ITEM_BLUE_ARMOR_NAME,Blue heavy armor,Синяя тяжелая броня
+ITEM_BLUE_ARMOR_DESC,A heavy test cuirass with high defense.,Тяжелый тестовый доспех с высокой защитой.
+ITEM_GREEN_BOOTS_NAME,Green boots,Зеленые сапоги
+ITEM_GREEN_BOOTS_DESC,Light boots for testing the footwear slot.,Легкие сапоги для проверки слота обуви.
+ITEM_YELLOW_SWORD_NAME,Yellow sword,Желтый меч
+ITEM_YELLOW_SWORD_DESC,Weapon placeholder. It does not affect damage yet.,Оружейный плейсхолдер. Сейчас не влияет на урон.
+ITEM_WHITE_CHARM_NAME,White charm,Белый оберег
+ITEM_WHITE_CHARM_DESC,Accessory placeholder for future magic.,Аксессуар-заготовка для будущей магии.

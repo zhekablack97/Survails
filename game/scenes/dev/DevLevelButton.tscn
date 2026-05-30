@@ -12,5 +12,5 @@ offset_left = -180.0
 offset_top = -56.0
 offset_right = -24.0
 offset_bottom = -24.0
-text = "Тестовый уровень"
+text = "UI_DEV_TEST_LEVEL"
 script = ExtResource("1_dev_level_button")

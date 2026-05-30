@@ -35,6 +35,8 @@ For Godot 4, GDScript, or third-party library APIs:
 
 After structural changes, run matching scripts in `tools/verify_*.ps1`.
 
+After any UI text or menu change, run `tools/verify_localization_display.ps1` and add keys to `game/localization/translations.csv`.
+
 ## Language
 
 Respond in Russian and English when communicating with the user. UI strings stay in localization keys (`translations.csv`).

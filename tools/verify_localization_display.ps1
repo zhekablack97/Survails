@@ -95,7 +95,8 @@ $sceneFiles = @(
     "game/scenes/menu/MainMenu.tscn",
     "game/scenes/story/StorySlides.tscn",
     "game/scenes/base/BaseScene.tscn",
-    "game/scenes/expedition/TestExpedition.tscn"
+    "game/scenes/expedition/TestExpedition.tscn",
+    "game/scenes/dev/DevLevelButton.tscn"
 )
 
 $forbiddenText = @(
@@ -116,6 +117,80 @@ foreach ($scene in $sceneFiles) {
         if ($content -match [regex]::Escape($needle)) {
             throw "$scene still contains hardcoded UI text: $needle"
         }
+    }
+}
+
+$cyrillicPattern = '[\p{IsCyrillic}]'
+$uiSceneGlobs = @(
+    "game/scenes/menu/*.tscn",
+    "game/scenes/base/*.tscn",
+    "game/scenes/story/*.tscn",
+    "game/scenes/dev/*.tscn",
+    "game/scenes/expedition/*.tscn"
+)
+$uiScriptGlobs = @(
+    "game/scripts/ui/*.gd",
+    "game/scripts/menu/*.gd",
+    "game/scripts/base/*.gd"
+)
+
+function Test-HardcodedCyrillicUiText {
+    param(
+        [string]$FilePath,
+        [string]$Pattern
+    )
+    $content = Get-Content $FilePath -Raw
+    foreach ($match in [regex]::Matches($content, $Pattern)) {
+        $value = $match.Groups[1].Value
+        if ($value -match $cyrillicPattern) {
+            throw "$FilePath contains hardcoded Cyrillic UI text: $($match.Value)"
+        }
+    }
+}
+
+foreach ($glob in $uiSceneGlobs) {
+    foreach ($scenePath in Get-ChildItem -Path $glob -File) {
+        Test-HardcodedCyrillicUiText -FilePath $scenePath.FullName -Pattern 'text\s*=\s*"([^"]+)"'
+    }
+}
+
+foreach ($glob in $uiScriptGlobs) {
+    foreach ($scriptPath in Get-ChildItem -Path $glob -File) {
+        Test-HardcodedCyrillicUiText -FilePath $scriptPath.FullName -Pattern '\.text\s*=\s*"([^"]+)"'
+    }
+}
+
+$requiredKeys = @(
+    "UI_CONTINUE",
+    "UI_LOAD_PROFILE",
+    "UI_CHOOSE_SLOT",
+    "UI_MONEY",
+    "UI_HP",
+    "UI_LOOT",
+    "UI_COMBAT_VICTORY_HINT",
+    "UI_DEV_TEST_LEVEL"
+)
+
+foreach ($key in $requiredKeys) {
+    if ($translations -notmatch [regex]::Escape("$key,")) {
+        throw "translations.csv is missing UI key: $key"
+    }
+}
+
+$uiScripts = @(
+    "game/scripts/menu/main_menu.gd",
+    "game/scripts/base/base_scene.gd",
+    "game/scripts/ui/combat_hud.gd",
+    "game/scripts/ui/pause_menu.gd"
+)
+
+foreach ($script in $uiScripts) {
+    $content = Get-Content $script -Raw
+    if ($content -notmatch "LocalizationSettings\.translate\(") {
+        throw "$script must use LocalizationSettings.translate(...) for player-facing text."
+    }
+    if ($content -notmatch "locale_changed") {
+        throw "$script must react to LocalizationSettings.locale_changed."
     }
 }
 

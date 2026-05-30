@@ -13,10 +13,20 @@ Target UI language: **Russian**. `LocalizationSettings` autoload forces `Transla
 ## Adding UI Text
 
 1. Add key to `game/localization/translations.csv` (source table).
-2. Godot imports to `.translation` files — register those in `project.godot`, not only the CSV.
-3. Use translation keys in scenes/scripts: `tr("UI_NEW_GAME")`, not hardcoded player-facing strings.
+2. Mirror the key in `LocalizationSettings.MESSAGES` (`localization_settings.gd`) until CSV reimport is done in the Godot editor.
+3. Godot imports to `.translation` files — register those in `project.godot`, not only the CSV.
+4. Scenes: set `text = "UI_KEY"` (never hardcoded Russian/English in `.tscn`).
+5. Script-built UI: assign with `LocalizationSettings.translate("UI_KEY")`, connect `locale_changed`, and refresh open UI in `_refresh_text()`.
 
 Existing key examples: `UI_NEW_GAME`, `UI_EXIT`, `UI_GO_EXPEDITION`, `UI_FINISH_EXPEDITION`.
+
+## After Every UI Change
+
+Run `tools/verify_localization_display.ps1` before claiming the task done.
+
+The verifier rejects:
+- Cyrillic (or other literal copy) in `text = "..."` for UI scenes/scripts;
+- script-built menus without `LocalizationSettings.translate(...)` and `locale_changed` handling.
 
 ## Display
 

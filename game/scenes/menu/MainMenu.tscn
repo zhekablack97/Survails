@@ -38,12 +38,12 @@ horizontal_alignment = 1
 [node name="ContinueButton" type="Button" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Продолжить"
+text = "UI_CONTINUE"
 
 [node name="LoadProfileButton" type="Button" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Загрузить профиль"
+text = "UI_LOAD_PROFILE"
 
 [node name="NewGameButton" type="Button" parent="Content"]
 unique_name_in_owner = true
