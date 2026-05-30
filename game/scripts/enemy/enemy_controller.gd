@@ -14,6 +14,7 @@ const EnemyProjectileScene := preload("res://scripts/combat/enemy_projectile.gd"
 @export var melee_range := 1.15
 @export var attack_cooldown := 1.0
 @export var projectile_speed := 10.0
+@export var projectile_spawn_height := 0.35
 @export var obstacle_probe_distance := 2.2
 @export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var collision_safe_margin := 0.001
@@ -105,7 +106,7 @@ func _shoot(direction_to_player: Vector3) -> void:
 	projectile.speed = projectile_speed
 	projectile.configure(direction_to_player, contact_damage, "player", Color(0.75, 0.75, 0.75, 1.0), "cube")
 	parent.add_child(projectile)
-	projectile.global_position = global_position + direction_to_player * 1.0 + Vector3.UP * 0.65
+	projectile.global_position = global_position + direction_to_player * 1.0 + Vector3.UP * projectile_spawn_height
 
 func _ensure_health() -> void:
 	_health = get_node_or_null("Health") as Health

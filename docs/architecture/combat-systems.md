@@ -133,3 +133,5 @@ Current rule:
 - magic projectiles stay gravity-free for now so spells fly straight.
 
 Spawn height rule: living `CharacterBody3D` combat bodies should start slightly above ground collision, not exactly touching it. This avoids first-frame collision recovery pushing the body upward in Jolt. Current prototype spawn height is `y = 1.2` for the player and first enemies.
+
+Ranged enemy projectile spawn height is intentionally lower than the enemy visual center. Current `EnemyController.projectile_spawn_height` is `0.35`, so cube shots travel through the player body instead of over the player placeholder.

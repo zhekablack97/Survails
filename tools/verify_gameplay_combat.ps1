@@ -42,6 +42,8 @@ Assert-Contains "game/scripts/combat/spell_caster.gd" 'Color(0.35, 0.85, 1.0, 1.
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'enum AttackMode { MELEE, RANGED }'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var max_health := 30'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var contact_damage := 5'
+Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var projectile_spawn_height := 0.35'
+Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'Vector3.UP * projectile_spawn_height'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" '@export var preferred_range := 5.0'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'intersect_ray'
 Assert-Contains "game/scripts/enemy/enemy_controller.gd" 'ProjectSettings.get_setting("physics/3d/default_gravity")'
