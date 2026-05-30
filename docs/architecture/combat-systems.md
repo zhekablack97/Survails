@@ -53,7 +53,7 @@ Current implementation:
 - keeps `follow_offset = Vector3(0.0, 12.0, 12.0)`;
 - keeps a fixed `rotation_degrees = Vector3(-45.0, 0.0, 0.0)`;
 - avoids sideways X offset so `W` reads as upward movement on screen instead of diagonal side movement;
-- follows the player position instantly during the prototype;
+- follows the player in `_physics_process` with a fixed offset so camera and body stay in sync;
 - does not call `look_at` every frame, because that caused a subtle camera rotation/bounce while the player moved.
 
 The generated rooms are intentionally larger than the camera view, so camera follow is required for level traversal.

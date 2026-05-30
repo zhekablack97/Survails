@@ -1,0 +1,53 @@
+---
+description: Survails — core project context, doc map, and scope boundaries
+alwaysApply: true
+---
+
+# Survails Core
+
+3D isometric low-poly fantasy survival-action roguelite on **Godot 4.6** (GDScript).
+
+## Read Before Non-Trivial Work
+
+1. `docs/project-context.md`
+2. `docs/architecture/overview.md`
+3. Then the focused doc for your task (see map below).
+
+## Task → Docs Map
+
+| Task | Read |
+|------|------|
+| Lore, story, factions | `docs/lore/world-lore.md`, `docs/lore/clans-and-factions.md` |
+| Scenes, flow, transitions | `docs/architecture/scene-flow.md`, `overview.md` |
+| UI, RU text, window size | `docs/architecture/ui-localization-display.md` |
+| Base, map, resources, days | `docs/architecture/campaign-systems.md`, `data-model.md` |
+| Expeditions, rooms, arenas | `docs/architecture/expedition-systems.md` |
+| Player, enemies, damage | `docs/architecture/combat-systems.md`, `ability-vfx-systems.md` |
+| Spells, VFX, abilities | `docs/architecture/ability-vfx-systems.md` |
+| Resources / `.tres` data | `docs/architecture/data-model.md` |
+| MVP scope | `docs/plans/vertical-slice.md`, `gameplay-combat-slice.md` |
+
+## Locked Core Decisions
+
+- Control: **WASD + mouse aim**; player always faces mouse projected onto ground.
+- Base starts as a **menu UI**, not a walkable 3D hub.
+- Continent map uses **territory nodes**; main missions are **LiberationMission** (full clear in one run).
+- **Two layers**: Campaign (base, map, days, resources) vs Combat/Expedition (rooms, enemies, abilities). Combat reports outcomes; it does not directly mutate campaign state.
+- Death → soul recovery + campaign days advance; territory stays occupied on failure.
+- Politics, factions, `ClanPower` are **future** — do not block MVP on them.
+
+## MVP Focus (vertical slice)
+
+Prove feel first: menu → base → one territory → generated arena → combat → mission result → base.
+
+**Do not build first:** full inventory, complex RPG stats, many enemy types, advanced animation graphs, open world, full politics, deep faction diplomacy.
+
+## When Changing Architecture
+
+Update the relevant focused doc in `docs/architecture/` or `docs/plans/`. Update `docs/project-context.md` if the context map changes.
+
+## Code Style
+
+- Minimal scope; match existing conventions in surrounding files.
+- Placeholder primitives before final art.
+- Run relevant `tools/verify_*.ps1` scripts after structural changes.

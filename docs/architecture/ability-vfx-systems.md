@@ -81,4 +81,13 @@ Both currently use the same gameplay behavior:
 
 This keeps the grimoire expandable: future spells can add cooldowns, costs, unlock state, special VFX, area effects, status effects, or different projectile movement without hardcoding every spell inside the player controller.
 
-Enemy projectiles use the same projectile base through `game/scripts/combat/enemy_projectile.gd`. They are small cube projectiles, damage only the `player` group, and intentionally pass through enemies.
+Enemy projectiles use the same projectile base through `game/scripts/combat/enemy_projectile.gd`. They are small cube projectiles, damage only the `player` group, pass through enemies, and stop on static blockers or nodes in the `projectile_blockers` group.
+
+## Projectile Blocking
+
+`CombatProjectile` stops on:
+
+- `StaticBody3D` obstacles (arena borders, trees, future static props);
+- any node in group `projectile_blockers` (use this for future destructible cover).
+
+Spells still damage only `enemies`. Enemy shots still damage only `player`. Both use swept raycasts so fast projectiles do not tunnel through thin colliders.

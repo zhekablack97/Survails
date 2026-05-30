@@ -11,7 +11,7 @@ func _ready() -> void:
 	rotation_degrees = fixed_rotation_degrees
 	current = true
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if _target == null:
 		return
 

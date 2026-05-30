@@ -1,0 +1,31 @@
+---
+description: Survails UI text, Russian localization, and display settings
+globs: game/scripts/ui/**,game/scripts/menu/**,game/scripts/core/localization_settings.gd,game/scripts/core/display_settings.gd,game/localization/**,game/scenes/menu/**,game/scenes/base/**,game/scenes/story/**,game/scenes/dev/**
+alwaysApply: false
+---
+
+# UI, Localization & Display
+
+## Language
+
+Target UI language: **Russian**. `LocalizationSettings` autoload forces `TranslationServer.set_locale("ru")`.
+
+## Adding UI Text
+
+1. Add key to `game/localization/translations.csv` (source table).
+2. Godot imports to `.translation` files — register those in `project.godot`, not only the CSV.
+3. Use translation keys in scenes/scripts: `tr("UI_NEW_GAME")`, not hardcoded player-facing strings.
+
+Existing key examples: `UI_NEW_GAME`, `UI_EXIT`, `UI_GO_EXPEDITION`, `UI_FINISH_EXPEDITION`.
+
+## Display
+
+Base viewport **1200×800**; stretch mode `canvas_items`, aspect `expand`.
+
+`DisplaySettings` autoload: fit to screen, cap at 1200×800, center window. Do not use Godot's tiny default window.
+
+Future: in-game settings for fullscreen, resolution presets, UI scale.
+
+## Dev UI
+
+`DevLevelButton.tscn`: bottom-right, text `Тестовый уровень`, opens `TestExpedition.tscn`. Temporary until proper campaign navigation exists.

@@ -1,0 +1,41 @@
+---
+description: How to read and update Survails project documentation
+globs: docs/**
+alwaysApply: false
+---
+
+# Documentation Rules
+
+## Entry Point
+
+Always start with `docs/project-context.md` — it maps tasks to focused docs.
+
+## Doc Layout
+
+```text
+docs/
+  project-context.md          # index + core decisions
+  architecture/               # technical design (one topic per file)
+  lore/                       # setting and factions
+  plans/                      # MVP and slice plans
+  superpowers/                # implementation plans and legacy spec index
+```
+
+Legacy monolith split into focused files; `superpowers/specs/2026-05-29-survival-architecture-design.md` is only a redirect index.
+
+## When to Update
+
+- New architecture decision → relevant `docs/architecture/*.md`.
+- Scope/milestone change → `docs/plans/vertical-slice.md` or `gameplay-combat-slice.md`.
+- New core decision affecting task routing → `docs/project-context.md`.
+- Implementation details that future agents must find → update docs **together with code** (see combat/expedition docs as examples).
+
+## Writing Style
+
+- Concrete: file paths, scene names, numeric defaults, flow diagrams.
+- Separate "current prototype" from "target architecture".
+- List deferred decisions explicitly; do not imply they are settled.
+
+## Verification
+
+Structural changes should have or update a `tools/verify_*.ps1` check when the slice plan requires it.

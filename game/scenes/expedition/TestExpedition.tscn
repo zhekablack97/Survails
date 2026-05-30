@@ -4,13 +4,7 @@
 [ext_resource type="Script" uid="uid://c543snfk8eknu" path="res://scripts/player/player_controller.gd" id="2_player_controller"]
 [ext_resource type="Script" uid="uid://ma6dxgu0gxdr" path="res://scripts/rooms/test_level_generator.gd" id="3_level_generator"]
 [ext_resource type="Script" uid="uid://3nxp3lpe44o6" path="res://scripts/player/follow_camera.gd" id="4_follow_camera"]
-
-[sub_resource type="Environment" id="Environment_default"]
-background_mode = 1
-background_color = Color(0.12, 0.13, 0.13, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.25, 0.28, 0.25, 1)
-ambient_light_energy = 0.35
+[ext_resource type="PackedScene" path="res://scenes/shared/DefaultOutdoorLighting.tscn" id="5_default_lighting"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_player"]
 
@@ -19,14 +13,7 @@ ambient_light_energy = 0.35
 [node name="TestExpedition" type="Node3D" unique_id=835231257]
 script = ExtResource("1_test_expedition")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=726562329]
-environment = SubResource("Environment_default")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2123710788]
-transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 0, 6, 0)
-light_energy = 1.6
-shadow_enabled = true
-shadow_bias = 0.03
+[node name="DefaultOutdoorLighting" parent="." instance=ExtResource("5_default_lighting")]
 
 [node name="LevelRoot" type="Node3D" parent="." unique_id=340021732]
 script = ExtResource("3_level_generator")
@@ -57,6 +44,4 @@ offset_left = -180.0
 offset_top = 24.0
 offset_right = -24.0
 offset_bottom = 56.0
-
-
 text = "UI_FINISH_EXPEDITION"

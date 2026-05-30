@@ -32,6 +32,7 @@ Build the first playable combat slice for the test expedition: player HP, two gr
 - ranged enemies try to stay around `5` meters from the player while shooting;
 - melee enemies move into close range;
 - projectiles are the base object used by both spells and enemy shots;
+- projectiles stop on static obstacles and `projectile_blockers` nodes, but enemy shots still pass through other enemies;
 - architecture and docs are updated together with implementation.
 
 ## Implementation Order

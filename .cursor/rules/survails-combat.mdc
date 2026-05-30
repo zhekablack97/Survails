@@ -1,0 +1,51 @@
+---
+description: Survails combat, player, enemies, abilities, and expedition combat
+globs: game/scripts/combat/**,game/scripts/player/**,game/scripts/enemy/**,game/scripts/expedition/**,game/scripts/rooms/**,game/scripts/ui/combat_hud.gd,game/scenes/expedition/**,game/scenes/rooms/**
+alwaysApply: false
+---
+
+# Combat Systems
+
+## Control
+
+- WASD moves on ground plane; aim is independent of movement.
+- Mouse raycast onto floor → `look_at` for facing and ability direction.
+
+## Layer Boundary
+
+Combat rooms report success/failure/rewards to expedition layer. They do **not** apply soul recovery, territory changes, or day advancement directly.
+
+```text
+Player dies → CombatRoom → ExpeditionRoot → MissionResult → Campaign systems
+```
+
+## Building Blocks
+
+`CharacterBody3D`, `Area3D` hitboxes, `Health` component, damage events, knockback (even if simple first).
+
+Do not hardcode every spell inside `player_controller.gd`. Use ability/spell components (`SpellCaster`, future `AbilityData`).
+
+## Ability / VFX Split
+
+Gameplay (damage, hit areas, targeting) separate from visuals (mesh, particles, light, sound). VFX iteration must not break damage rules.
+
+Grimoire prototype: key `1` = fire (red sphere), key `2` = ice (cyan sphere). Both use `projectile.gd` base; spells damage `enemies` group only.
+
+## Current Prototype Numbers
+
+| Entity | HP | Damage |
+|--------|-----|--------|
+| Player | 100 | 10 (spells) |
+| Enemy | 30 | 5 |
+
+- Ranged enemies: ~5 m preferred distance; projectiles spawn at `projectile_spawn_height = 0.35`.
+- Two waves via `enemy_spawner.gd`; victory after wave 2 cleared.
+- Enemy AI: pursuit + raycast steering (prototype; replace with `NavigationAgent3D` later).
+
+## Level Generation
+
+One large arena (not corridor dungeon): floor, border collision, noise-placed tree obstacles, `spawn_safe_radius` around center. Generator: `test_level_generator.gd`.
+
+## First Target Ability (not yet implemented)
+
+`SwordWaveAbility`: melee swing spawns forward magical wave with separate hit area and VFX.

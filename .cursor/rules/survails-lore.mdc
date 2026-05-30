@@ -1,0 +1,29 @@
+---
+description: Survails world lore, clans, factions, and narrative tone
+globs: docs/lore/**,game/scripts/story/**
+alwaysApply: false
+---
+
+# Lore & Narrative
+
+## Premise
+
+Player is heir of a nearly destroyed clan sealed in another dimension ~40 years ago. A few dozen survivors returned; the continent is conquered by monsters and hostile forces. Some rulers collaborated to seal the clan.
+
+Long-term goal: reclaim the continent, restore clan power, punish traitors, rescue specialists, grow the settlement from a tiny foothold.
+
+## Soul Recovery
+
+Physical death is not final while **Soul Energy** remains. Soul returns to clan core/shrine; hero reforms over campaign days. If Soul Energy runs out → true death possible.
+
+Gameplay tie-in: failed mission, occupied territory, lost temp loot, recovery days, enemy pressure during recovery.
+
+## Tone
+
+Desperate reconquest: secure farmland, mines, forests, magical sites. Not heroic power fantasy from day one — survival and expansion.
+
+## Factions (future layer)
+
+Other clans, collaborators, neutrals, potential allies. Track relations, trust, fear, authority, betrayal risk. `Renown` = fame/legend; `Influence` = practical leverage; `ClanPower` = composite strength rating.
+
+Do not implement full political simulation in MVP, but avoid architecture that blocks `FactionSystem` / `ReputationSystem` later.
