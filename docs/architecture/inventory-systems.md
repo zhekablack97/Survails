@@ -6,6 +6,7 @@ The first inventory slice should prove the full loop:
 
 ```text
 chest loot
+-> chest loot window
 -> backpack
 -> inventory window
 -> item description and comparison
@@ -75,9 +76,11 @@ The first layout:
 
 Items are shown as colored cube placeholders so prototype equipment is visually readable before final art.
 
-The UI should support drag/drop from backpack to equipment slots. If an equipped slot is occupied, the old item returns to the backpack.
+The inventory UI uses a white transparent full-screen backdrop so it reads as a clean modal over the base or expedition scene.
 
-Current prototype interaction is click-select first: click an item in the backpack, then click a compatible equipment slot. True mouse drag/drop can be layered on top after this data path is proven stable.
+The UI supports drag/drop from backpack to equipment slots. If an equipped slot is occupied, the old item returns to the backpack.
+
+Click-select still works as a fallback: click an item in the backpack, then click a compatible equipment slot.
 
 ## Expedition Pause Menu
 
@@ -101,7 +104,9 @@ Generated arenas should spawn a few placeholder chests.
 Rules:
 
 - player opens a nearby chest with `F`;
-- a chest grants one random test item;
+- a chest opens a white transparent loot window so the player sees what was found;
+- taking the item adds it to the backpack through `InventoryManager.add_item`;
+- closing the loot window without taking leaves the item in the chest for another interaction;
 - opened chests cannot be looted again;
 - opened chests visibly change state.
 
@@ -109,7 +114,8 @@ Chest placement belongs to the generated level layer. Chest interaction and loot
 
 Implemented chest script:
 
-- `game/scripts/loot/chest_controller.gd`
+- `game/scripts/loot/chest_controller.gd`;
+- `game/scripts/ui/chest_loot_window.gd`.
 
 ## Save Integration
 

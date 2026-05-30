@@ -12,10 +12,10 @@ Godot localization is configured through:
 - `game/scripts/core/localization_settings.gd`;
 - `LocalizationSettings` autoload in `game/project.godot`.
 
-For now, `LocalizationSettings` forces:
+For now, `LocalizationSettings` starts with:
 
 ```gdscript
-TranslationServer.set_locale("ru")
+set_locale("ru")
 ```
 
 UI scenes should use translation keys instead of hardcoded player-facing text.
@@ -27,7 +27,7 @@ Examples:
 - `UI_GO_EXPEDITION`
 - `UI_FINISH_EXPEDITION`
 
-When adding new UI text, add a key to `translations.csv` and use that key in scenes or scripts.
+When adding new UI text, prefer `LocalizationSettings.translate("KEY")` for script-built UI. This service wraps the active Godot locale and emits `locale_changed` so open runtime UI can refresh immediately when the player changes language.
 
 Important Godot detail:
 
@@ -72,4 +72,6 @@ The expedition pause menu includes the first settings slice:
 - `Settings`;
 - language buttons for Russian and English.
 
-The current language buttons call `TranslationServer.set_locale("ru")` or `TranslationServer.set_locale("en")` directly. This is acceptable for the first prototype, but future settings should route through a single localization/display settings service so language, fullscreen, resolution presets, and UI scale share one persistence path.
+The current language buttons call `LocalizationSettings.set_locale("ru")` or `LocalizationSettings.set_locale("en")`. This updates `TranslationServer`, emits `locale_changed`, and lets open pause/inventory/chest UI redraw its labels immediately.
+
+`LocalizationSettings` currently includes a small in-code fallback dictionary for script-built prototype UI and item text. This avoids waiting for Godot editor reimport of `.translation` files during rapid prototyping. Later, move these keys into `translations.csv` and imported `.translation` resources once the UI text stabilizes.

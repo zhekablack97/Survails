@@ -8,40 +8,40 @@ const SLOT_ACCESSORY := "accessory"
 
 const ITEMS := {
 	"red_armor": {
-		"name": "Красная броня",
-		"description": "Учебная броня: заметная защита и умеренный вес.",
+		"name_key": "ITEM_RED_ARMOR_NAME",
+		"description_key": "ITEM_RED_ARMOR_DESC",
 		"slot": SLOT_ARMOR,
 		"icon_color": Color(0.85, 0.18, 0.12, 1.0),
 		"defense": 2,
 		"weight": 3
 	},
 	"blue_armor": {
-		"name": "Синяя тяжелая броня",
-		"description": "Тяжелый тестовый доспех с высокой защитой.",
+		"name_key": "ITEM_BLUE_ARMOR_NAME",
+		"description_key": "ITEM_BLUE_ARMOR_DESC",
 		"slot": SLOT_ARMOR,
 		"icon_color": Color(0.15, 0.35, 0.95, 1.0),
 		"defense": 4,
 		"weight": 6
 	},
 	"green_boots": {
-		"name": "Зеленые сапоги",
-		"description": "Легкие сапоги для проверки слота обуви.",
+		"name_key": "ITEM_GREEN_BOOTS_NAME",
+		"description_key": "ITEM_GREEN_BOOTS_DESC",
 		"slot": SLOT_BOOTS,
 		"icon_color": Color(0.18, 0.75, 0.28, 1.0),
 		"defense": 1,
 		"weight": 1
 	},
 	"yellow_sword": {
-		"name": "Желтый меч",
-		"description": "Оружейный плейсхолдер. Сейчас не влияет на урон.",
+		"name_key": "ITEM_YELLOW_SWORD_NAME",
+		"description_key": "ITEM_YELLOW_SWORD_DESC",
 		"slot": SLOT_WEAPON,
 		"icon_color": Color(0.95, 0.78, 0.18, 1.0),
 		"defense": 0,
 		"weight": 2
 	},
 	"white_charm": {
-		"name": "Белый оберег",
-		"description": "Аксессуар-заготовка для будущей магии.",
+		"name_key": "ITEM_WHITE_CHARM_NAME",
+		"description_key": "ITEM_WHITE_CHARM_DESC",
 		"slot": SLOT_ACCESSORY,
 		"icon_color": Color(0.92, 0.92, 0.86, 1.0),
 		"defense": 1,

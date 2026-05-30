@@ -4,10 +4,18 @@ class_name ExpeditionPauseMenu
 signal inventory_requested
 
 var _settings_panel: VBoxContainer
+var _continue_button: Button
+var _inventory_button: Button
+var _settings_button: Button
+var _ru_button: Button
+var _en_button: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
+	_refresh_text()
+	if not LocalizationSettings.locale_changed.is_connected(_on_locale_changed):
+		LocalizationSettings.locale_changed.connect(_on_locale_changed)
 	visible = false
 
 func open() -> void:
@@ -42,35 +50,42 @@ func _build_ui() -> void:
 	panel.add_theme_constant_override("separation", 8)
 	root.add_child(panel)
 
-	var continue_button := Button.new()
-	continue_button.text = "Продолжить"
-	continue_button.pressed.connect(close)
-	panel.add_child(continue_button)
+	_continue_button = Button.new()
+	_continue_button.pressed.connect(close)
+	panel.add_child(_continue_button)
 
-	var inventory_button := Button.new()
-	inventory_button.text = "Инвентарь"
-	inventory_button.pressed.connect(func(): inventory_requested.emit())
-	panel.add_child(inventory_button)
+	_inventory_button = Button.new()
+	_inventory_button.pressed.connect(func(): inventory_requested.emit())
+	panel.add_child(_inventory_button)
 
-	var settings_button := Button.new()
-	settings_button.text = "Настройки"
-	settings_button.pressed.connect(_show_settings)
-	panel.add_child(settings_button)
+	_settings_button = Button.new()
+	_settings_button.pressed.connect(_show_settings)
+	panel.add_child(_settings_button)
 
 	_settings_panel = VBoxContainer.new()
 	_settings_panel.name = "SettingsPanel"
 	_settings_panel.visible = false
 	panel.add_child(_settings_panel)
 
-	var ru_button := Button.new()
-	ru_button.text = "Русский"
-	ru_button.pressed.connect(func(): TranslationServer.set_locale("ru"))
-	_settings_panel.add_child(ru_button)
+	_ru_button = Button.new()
+	_ru_button.text = "Русский"
+	_ru_button.pressed.connect(func(): LocalizationSettings.set_locale("ru"))
+	_settings_panel.add_child(_ru_button)
 
-	var en_button := Button.new()
-	en_button.text = "English"
-	en_button.pressed.connect(func(): TranslationServer.set_locale("en"))
-	_settings_panel.add_child(en_button)
+	_en_button = Button.new()
+	_en_button.text = "English"
+	_en_button.pressed.connect(func(): LocalizationSettings.set_locale("en"))
+	_settings_panel.add_child(_en_button)
 
 func _show_settings() -> void:
 	_settings_panel.visible = true
+
+func _refresh_text() -> void:
+	if _continue_button == null:
+		return
+	_continue_button.text = LocalizationSettings.translate("UI_CONTINUE")
+	_inventory_button.text = LocalizationSettings.translate("UI_INVENTORY")
+	_settings_button.text = LocalizationSettings.translate("UI_SETTINGS")
+
+func _on_locale_changed(_locale: String) -> void:
+	_refresh_text()

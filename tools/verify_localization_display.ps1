@@ -57,8 +57,17 @@ foreach ($needle in $translationChecks) {
 }
 
 $localizationScript = Get-Content "game/scripts/core/localization_settings.gd" -Raw
-if ($localizationScript -notmatch 'TranslationServer.set_locale\("ru"\)') {
-    throw "localization_settings.gd must force Russian locale for now."
+$localizationChecks = @(
+    "signal locale_changed",
+    "func set_locale",
+    "func translate",
+    'TranslationServer.set_locale(locale)'
+)
+
+foreach ($needle in $localizationChecks) {
+    if ($localizationScript -notmatch [regex]::Escape($needle)) {
+        throw "localization_settings.gd does not contain expected localization API: $needle"
+    }
 }
 
 $storyScript = Get-Content "game/scripts/story/story_slides.gd" -Raw
