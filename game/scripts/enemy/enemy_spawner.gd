@@ -1,4 +1,4 @@
-﻿extends Node3D
+extends Node3D
 class_name EnemySpawner
 
 signal all_waves_defeated
@@ -15,13 +15,13 @@ var _finished := false
 
 var _waves := [
 	[
-		{"position": Vector3(-8.0, 0.6, -6.0), "mode": EnemyController.AttackMode.MELEE},
-		{"position": Vector3(8.0, 0.6, -7.0), "mode": EnemyController.AttackMode.RANGED}
+		{"position": Vector3(-8.0, 1.2, -6.0), "mode": EnemyController.AttackMode.MELEE},
+		{"position": Vector3(8.0, 1.2, -7.0), "mode": EnemyController.AttackMode.RANGED}
 	],
 	[
-		{"position": Vector3(-10.0, 0.6, 7.0), "mode": EnemyController.AttackMode.MELEE},
-		{"position": Vector3(0.0, 0.6, -12.0), "mode": EnemyController.AttackMode.MELEE},
-		{"position": Vector3(10.0, 0.6, 6.0), "mode": EnemyController.AttackMode.RANGED}
+		{"position": Vector3(-10.0, 1.2, 7.0), "mode": EnemyController.AttackMode.MELEE},
+		{"position": Vector3(0.0, 1.2, -12.0), "mode": EnemyController.AttackMode.MELEE},
+		{"position": Vector3(10.0, 1.2, 6.0), "mode": EnemyController.AttackMode.RANGED}
 	]
 ]
 

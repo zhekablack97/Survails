@@ -38,7 +38,8 @@ $scriptChecks = @(
     "look_at",
     "move_and_slide",
     "gravity",
-    "is_on_floor"
+    "is_on_floor",
+    "safe_margin"
 )
 
 foreach ($needle in $scriptChecks) {
@@ -49,6 +50,7 @@ foreach ($needle in $scriptChecks) {
 
 $scene = Get-Content "game/scenes/expedition/TestExpedition.tscn" -Raw
 $sceneChecks = @(
+    '0, 1.2, 0',
     'res://scripts/player/player_controller.gd',
     '[node name="PlayerCube" type="CharacterBody3D"',
     '[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerCube"',

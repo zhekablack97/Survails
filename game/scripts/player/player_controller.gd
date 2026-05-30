@@ -3,6 +3,10 @@ extends CharacterBody3D
 @export var move_speed := 6.0
 @export var aim_ray_length := 1000.0
 @export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+@export var collision_safe_margin := 0.001
+
+func _ready() -> void:
+	safe_margin = collision_safe_margin
 
 func _physics_process(delta: float) -> void:
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")

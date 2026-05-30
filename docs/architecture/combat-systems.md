@@ -131,3 +131,5 @@ Current rule:
 - `velocity.y` is reduced while the body is not on the floor;
 - `velocity.y` is reset to `0` while grounded;
 - magic projectiles stay gravity-free for now so spells fly straight.
+
+Spawn height rule: living `CharacterBody3D` combat bodies should start slightly above ground collision, not exactly touching it. This avoids first-frame collision recovery pushing the body upward in Jolt. Current prototype spawn height is `y = 1.2` for the player and first enemies.
