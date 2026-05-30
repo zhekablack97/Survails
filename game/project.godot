@@ -48,7 +48,7 @@ move_right={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/translations.csv")
+locale/translations=PackedStringArray("res://localization/translations.en.translation", "res://localization/translations.ru.translation")
 locale/test="ru"
 
 [physics]

@@ -7,6 +7,8 @@ The project currently targets Russian UI text.
 Godot localization is configured through:
 
 - `game/localization/translations.csv`;
+- imported `game/localization/translations.en.translation`;
+- imported `game/localization/translations.ru.translation`;
 - `game/scripts/core/localization_settings.gd`;
 - `LocalizationSettings` autoload in `game/project.godot`.
 
@@ -26,6 +28,13 @@ Examples:
 - `UI_FINISH_EXPEDITION`
 
 When adding new UI text, add a key to `translations.csv` and use that key in scenes or scripts.
+
+Important Godot detail:
+
+- `translations.csv` is the source table;
+- Godot imports it into `.translation` resources;
+- `project.godot` should register the imported `.translation` files, not only the source CSV;
+- text assigned from scripts should use `tr("KEY")`.
 
 ## Display Direction
 

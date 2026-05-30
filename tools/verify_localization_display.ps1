@@ -2,6 +2,9 @@ $ErrorActionPreference = "Stop"
 
 $requiredFiles = @(
     "game/localization/translations.csv",
+    "game/localization/translations.csv.import",
+    "game/localization/translations.en.translation",
+    "game/localization/translations.ru.translation",
     "game/scripts/core/localization_settings.gd",
     "game/scripts/core/display_settings.gd",
     "game/project.godot",
@@ -20,7 +23,7 @@ $projectChecks = @(
     "[autoload]",
     'LocalizationSettings="*res://scripts/core/localization_settings.gd"',
     'DisplaySettings="*res://scripts/core/display_settings.gd"',
-    'locale/translations=PackedStringArray("res://localization/translations.csv")',
+    'locale/translations=PackedStringArray("res://localization/translations.en.translation", "res://localization/translations.ru.translation")',
     'locale/test="ru"',
     "window/size/viewport_width=1920",
     "window/size/viewport_height=1080",
@@ -56,6 +59,11 @@ foreach ($needle in $translationChecks) {
 $localizationScript = Get-Content "game/scripts/core/localization_settings.gd" -Raw
 if ($localizationScript -notmatch 'TranslationServer.set_locale\("ru"\)') {
     throw "localization_settings.gd must force Russian locale for now."
+}
+
+$storyScript = Get-Content "game/scripts/story/story_slides.gd" -Raw
+if ($storyScript -notmatch [regex]::Escape("tr(")) {
+    throw "story_slides.gd must translate runtime-assigned text with tr(...)."
 }
 
 $displayScript = Get-Content "game/scripts/core/display_settings.gd" -Raw

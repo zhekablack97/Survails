@@ -13,8 +13,8 @@ func _ready() -> void:
 	_show_slide()
 
 func _show_slide() -> void:
-	%SlideLabel.text = _slides[_current_slide]
-	%NextButton.text = "UI_START" if _current_slide == _slides.size() - 1 else "UI_NEXT"
+	%SlideLabel.text = tr(_slides[_current_slide])
+	%NextButton.text = tr("UI_START" if _current_slide == _slides.size() - 1 else "UI_NEXT")
 
 func _on_next_pressed() -> void:
 	_current_slide += 1
